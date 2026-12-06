@@ -1,0 +1,93 @@
+/*
+ * Vagas: um cartão tracejado para cada papel que o aluno ainda não tem, lado a lado quando cabem. Tracejado = lugar
+ * vazio; o ícone é o da seção que o profissional monta (Treino ou Dieta).
+ */
+.vagas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  gap: 12px;
+  margin-top: 16px;
+  list-style: none;
+}
+
+/* O botão fica à direita quando cabe (vaga sozinha na linha) e desce para baixo do texto quando não cabe. */
+.vaga {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 14px;
+  align-content: flex-start;
+  align-items: center;
+  padding: 18px;
+  border: 1.5px dashed var(--borda-campo);
+  border-radius: var(--raio-cartao);
+}
+
+.vagaIcone {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  color: var(--texto);
+  background: var(--superficie-2);
+  border-radius: 50%;
+}
+
+.vaga h3 {
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.vaga p {
+  margin-top: 3px;
+  font-size: 0.95rem;
+  color: var(--texto-2);
+}
+
+.vaga > div {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+.vaga > :last-child {
+  flex: none;
+}
+
+/* Aviso de recusa ou de encerramento, em "Seus profissionais". */
+.avisoVinculo {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px 14px;
+  align-items: start;
+}
+
+.avisoIcone {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  background: var(--superficie-2);
+  border-radius: 50%;
+}
+
+.avisoVinculo h3 {
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.avisoVinculo p {
+  margin-top: 4px;
+  font-size: 0.95rem;
+  color: var(--texto-2);
+}
+
+.avisoAcoes {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  gap: 8px;
+}

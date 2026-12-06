@@ -1,0 +1,368 @@
+/*
+ * Linha do tempo das refeições: um círculo por refeição numa linha fina e, ao lado, o cartão com a foto encostada
+ * à direita. O círculo fica na altura do meio do resumo fechado (--meio é metade da altura mínima dele).
+ */
+.linha {
+  --meio: 52px;
+  --raio-de-dentro: calc(var(--raio-cartao) - 1px);
+
+  display: grid;
+  gap: 12px;
+  max-width: 760px;
+  margin-top: 14px;
+  list-style: none;
+}
+
+.passo {
+  position: relative;
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  column-gap: 14px;
+  align-items: start;
+}
+
+/* O trecho de linha que liga este círculo ao próximo: o primeiro começa no círculo, o último termina nele. */
+.passo::before {
+  position: absolute;
+  top: 0;
+  bottom: -12px;
+  left: 13px;
+  width: 2px;
+  content: '';
+  background: var(--linha);
+}
+
+.passo:first-child::before {
+  top: var(--meio);
+}
+
+.passo:last-child::before {
+  bottom: auto;
+  height: var(--meio);
+}
+
+.passo:only-child::before {
+  display: none;
+}
+
+.marca {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-top: calc(var(--meio) - 14px);
+  color: var(--no-feito);
+  background: var(--fundo);
+  border: 2px solid var(--borda-campo);
+  border-radius: 50%;
+}
+
+/* "Feito": a cor de feito com o visto amarelo. */
+.feita {
+  background: var(--feito);
+  border-color: var(--feito);
+}
+
+.marca svg {
+  width: 16px;
+  height: 16px;
+}
+
+.cartao {
+  min-width: 0;
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio-cartao);
+}
+
+.cabeca {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+/* O resumo (texto e foto) é o botão que abre a refeição. */
+.resumo {
+  display: flex;
+  width: 100%;
+  min-height: calc(var(--meio) * 2);
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-radius: var(--raio-de-dentro);
+}
+
+button.resumo {
+  cursor: pointer;
+}
+
+button.resumo:hover .texto {
+  background: var(--superficie-2);
+}
+
+.texto {
+  display: grid;
+  flex: 1;
+  gap: 4px;
+  align-content: center;
+  min-width: 0;
+  padding: 14px 16px 14px 18px;
+  border-radius: var(--raio-de-dentro) 0 0 var(--raio-de-dentro);
+}
+
+/* O nome e o horário quebram linha entre si; a seta fica sempre no canto, na altura da primeira linha. */
+.nome {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.nomeTexto {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  align-items: center;
+  min-width: 0;
+}
+
+.horario {
+  padding: 2px 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: var(--superficie-2);
+  border-radius: var(--raio-pilula);
+}
+
+.seta {
+  display: grid;
+  flex: none;
+  color: var(--texto-2);
+  transition: transform 0.2s ease;
+}
+
+.aberto .seta {
+  transform: rotate(180deg);
+}
+
+.kcal {
+  color: var(--texto-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.kcal strong {
+  font-size: 1.05rem;
+  font-weight: 900;
+  color: var(--texto);
+}
+
+.macros {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 2px;
+  font-size: 0.9rem;
+  color: var(--texto-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.macro {
+  white-space: nowrap;
+}
+
+.macro + .macro {
+  padding-left: 8px;
+  margin-left: 8px;
+  border-left: 1px solid var(--linha);
+}
+
+.letra {
+  font-weight: 800;
+  color: var(--texto);
+}
+
+.soLeitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* A foto ocupa um terço do cartão, encostada em cima, à direita e embaixo, cortada para caber. */
+.foto {
+  position: relative;
+  flex: 0 0 35%;
+}
+
+.foto img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0 var(--raio-de-dentro) var(--raio-de-dentro) 0;
+}
+
+/* No tema escuro, as fotos (de fundo claro) baixam um pouco o brilho para não ofuscar. */
+:global([data-theme='dark']) .foto img {
+  filter: brightness(0.85);
+}
+
+.aberto .resumo,
+.aberto .texto {
+  border-bottom-left-radius: 0;
+}
+
+.aberto .resumo,
+.aberto .foto img {
+  border-bottom-right-radius: 0;
+}
+
+/* ----- Aberta: o que foi comido, o plano e as ações ----- */
+.detalhes {
+  padding: 2px 18px 18px;
+  border-top: 1px solid var(--linha);
+}
+
+.detalhes[hidden] {
+  display: none;
+}
+
+.itens {
+  list-style: none;
+}
+
+.itens li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 8px;
+  align-items: center;
+  padding: 8px 0;
+  border-top: 1px solid var(--linha);
+}
+
+.itens li:first-child {
+  border-top: 0;
+}
+
+.alimento {
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.detalhe {
+  grid-column: 1;
+  font-size: 0.9rem;
+  color: var(--texto-2);
+}
+
+.tirar {
+  display: grid;
+  grid-row: 1 / span 2;
+  grid-column: 2;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--texto-2);
+  background: none;
+  border: 0;
+  border-radius: var(--raio-pilula);
+}
+
+.tirar:hover {
+  color: var(--texto);
+  background: var(--superficie-2);
+}
+
+.plano {
+  padding: 12px 14px;
+  margin-top: 12px;
+  font-size: 0.92rem;
+  background: var(--superficie-2);
+  border-radius: var(--raio-campo);
+}
+
+.planoTitulo {
+  font-weight: 800;
+}
+
+.plano ul {
+  margin-top: 4px;
+  list-style: none;
+}
+
+.plano li {
+  padding: 2px 0;
+}
+
+.plano li span {
+  color: var(--texto-2);
+  white-space: nowrap;
+}
+
+.observacao {
+  margin-top: 6px;
+  color: var(--texto-2);
+  white-space: pre-wrap;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.adicionar {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+
+/* Celular: a linha e a foto encolhem um pouco para o texto caber. */
+@media (max-width: 480px) {
+  .passo {
+    grid-template-columns: 24px minmax(0, 1fr);
+    column-gap: 10px;
+  }
+
+  .passo::before {
+    left: 11px;
+  }
+
+  .marca {
+    width: 24px;
+    height: 24px;
+    margin-top: calc(var(--meio) - 12px);
+  }
+
+  .marca svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .texto {
+    padding: 12px 12px 12px 14px;
+  }
+
+  .foto {
+    flex-basis: 32%;
+  }
+
+  .detalhes {
+    padding: 2px 14px 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seta {
+    transition: none;
+  }
+}

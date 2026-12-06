@@ -1,0 +1,142 @@
+.pagina {
+  min-height: 100vh;
+  max-width: 1160px;
+  padding: 12px 12px 48px;
+  margin: 0 auto;
+}
+
+/* Faixa de marca no topo, como a abertura da página inicial em tamanho menor. */
+.topo {
+  --pulso: var(--destaque);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 24px;
+  color: var(--no-bloco);
+  background: var(--bloco);
+  border-radius: var(--raio-bloco);
+}
+
+.topo :focus-visible {
+  outline-color: var(--destaque);
+}
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+.entrar {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 4px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.conteudo {
+  max-width: 720px;
+  padding: 28px 12px 0;
+}
+
+.aviso {
+  margin-top: 20px;
+}
+
+.quem {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  margin-top: 22px;
+}
+
+.nome {
+  font-size: clamp(30px, 5vw, 46px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+}
+
+.papel {
+  margin-top: 8px;
+  font-size: 17px;
+  color: var(--texto-2);
+}
+
+.bio {
+  max-width: 62ch;
+  margin-top: 24px;
+  font-size: 17px;
+  line-height: 1.55;
+  white-space: pre-line;
+}
+
+.pedido {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+  padding: 22px;
+  margin-top: 28px;
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio-cartao);
+}
+
+.pedido p {
+  color: var(--texto-2);
+}
+
+.pedido .preco {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--texto);
+}
+
+/* Amarelo sobre fundo claro leva contorno. */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 50px;
+  padding: 0 24px;
+  margin-top: 4px;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--no-destaque);
+  text-decoration: none;
+  background: var(--destaque);
+  border: 2px solid var(--contorno-destaque);
+  border-radius: var(--raio-pilula);
+}
+
+.botao:hover {
+  filter: brightness(0.95);
+}
+
+.jaTem a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+  color: var(--texto);
+}
+
+@media (min-width: 860px) {
+  .pagina {
+    padding: 20px 24px 64px;
+  }
+
+  .topo {
+    padding: 12px 40px;
+  }
+
+  .conteudo {
+    padding: 48px 40px 0;
+  }
+}

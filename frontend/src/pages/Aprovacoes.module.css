@@ -1,0 +1,14 @@
+/* Aprovações: o que não vem de Evolucao.module.css. */
+
+/* Se o profissional já confirmou o email (link do email ou Google): ícone e texto, nunca só cor. */
+.email {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-top: 6px;
+  font-size: 0.95rem;
+}
+
+.email svg {
+  flex-shrink: 0;
+}

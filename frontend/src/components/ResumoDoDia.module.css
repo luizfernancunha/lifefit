@@ -1,0 +1,173 @@
+/* Visão geral da dieta: cartão branco com contorno fino e sem sombra, como os outros cartões do Açaí. */
+.cartao {
+  max-width: 760px;
+  padding: 18px 20px 20px;
+  margin-top: 16px;
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio-cartao);
+  container-type: inline-size;
+}
+
+.titulo {
+  font-size: 1.2rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+/* Calorias à esquerda, uma linha fina, e os macronutrientes à direita; em cartão estreito, um embaixo do outro. */
+.corpo {
+  display: grid;
+  gap: 18px;
+  margin-top: 14px;
+}
+
+.rotulo {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--texto-2);
+}
+
+.numero {
+  margin-top: 2px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--texto-2);
+}
+
+.numero strong {
+  font-size: 2.4rem;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--texto);
+  font-variant-numeric: tabular-nums;
+}
+
+.detalhe {
+  margin-top: 6px;
+  font-size: 0.95rem;
+  color: var(--texto-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.detalhe strong {
+  font-weight: 800;
+  color: var(--texto);
+}
+
+/* Passou da meta: estado de atenção, com ícone e texto. */
+.acima {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  font-weight: 700;
+  color: var(--texto);
+}
+
+.acima svg {
+  flex-shrink: 0;
+}
+
+/* Uma barra só, dividida entre os três; uma fresta na cor do trilho separa os pedaços. */
+.barra {
+  display: flex;
+  gap: 2px;
+  height: 12px;
+  margin-top: 10px;
+  overflow: hidden;
+  background: var(--superficie-2);
+  border-radius: var(--raio-pilula);
+}
+
+.barra > span {
+  flex-shrink: 0;
+  min-width: 4px;
+  height: 100%;
+}
+
+.proteina {
+  background: var(--macro-proteina);
+}
+
+.carboidrato {
+  background: var(--macro-carboidrato);
+}
+
+.gordura {
+  background: var(--macro-gordura);
+}
+
+/* Cartão estreito: uma linha por macro, o nome à esquerda e os gramas à direita. Largo: três colunas. */
+.legenda {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+  list-style: none;
+}
+
+.legenda li {
+  display: flex;
+  gap: 2px 12px;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.nomeMacro {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--texto-2);
+}
+
+.ponto {
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.valorMacro {
+  font-size: 0.95rem;
+  color: var(--texto-2);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.valorMacro strong {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--texto);
+}
+
+@container (min-width: 520px) {
+  .legenda {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px 14px;
+  }
+
+  .legenda li {
+    display: grid;
+    justify-content: start;
+  }
+
+  .corpo {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+
+  .macros {
+    padding-left: 24px;
+    border-left: 1px solid var(--linha);
+  }
+}
+
+.rodape {
+  padding-top: 14px;
+  margin-top: 18px;
+  font-size: 0.92rem;
+  color: var(--texto-2);
+  border-top: 1px solid var(--linha);
+}

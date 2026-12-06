@@ -1,0 +1,120 @@
+.grafico {
+  margin-top: 4px;
+}
+
+.plano {
+  position: relative;
+  border-radius: 4px;
+}
+
+.svg {
+  display: block;
+  overflow: visible;
+  touch-action: pan-y;
+}
+
+/* Grade e eixos ficam em segundo plano: traço fino, contínuo, um tom acima do fundo. */
+.grade {
+  stroke: var(--grade);
+  stroke-width: 1;
+}
+
+.eixo {
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  fill: var(--texto-2);
+}
+
+.linha {
+  fill: none;
+  stroke: var(--serie);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* O anel na cor do fundo mantém o ponto legível onde ele cruza a linha. */
+.ponto {
+  fill: var(--serie);
+  stroke: var(--superficie);
+  stroke-width: 2;
+}
+
+/* Rótulos usam cor de texto, nunca a cor da série. */
+.rotuloFim {
+  font-size: 12.5px;
+  font-weight: 600;
+  fill: var(--texto);
+}
+
+.rotuloInicio {
+  font-size: 11.5px;
+  fill: var(--texto-2);
+}
+
+.mira {
+  stroke: var(--texto-2);
+  stroke-width: 1;
+}
+
+.dica {
+  position: absolute;
+  z-index: 2;
+  padding: 6px 10px;
+  font-size: 12px;
+  line-height: 1.25;
+  color: var(--superficie);
+  white-space: nowrap;
+  pointer-events: none;
+  background: var(--texto);
+  border-radius: 10px;
+  transform: translate(-50%, calc(-100% - 12px));
+}
+
+.dicaAoLado {
+  transform: translate(calc(-100% - 12px), -50%);
+}
+
+.dica strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.tabela {
+  width: 100%;
+  margin-top: 6px;
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+  border-collapse: collapse;
+}
+
+.tabela th {
+  padding: 6px 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--texto-2);
+  text-align: left;
+  border-bottom: 1px solid var(--linha);
+}
+
+.tabela td {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--linha);
+}
+
+.tabela th:last-child,
+.tabela td:last-child {
+  text-align: right;
+}
+
+.alternar {
+  min-height: 36px;
+  margin-top: 4px;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  background: none;
+  border: 0;
+}

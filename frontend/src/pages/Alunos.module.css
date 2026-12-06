@@ -1,0 +1,16 @@
+/* As ações do cartão de aluno ficam sempre na linha de baixo, em qualquer largura: com até quatro botões, ao lado
+   elas apertariam o nome, e assim os cartões da lista ficam iguais. */
+.acoesEmbaixo {
+  flex-basis: 100%;
+}
+
+/* Mensalidade vencida: estado de atenção, com ícone e texto. */
+.vencida {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.vencida svg {
+  flex-shrink: 0;
+}

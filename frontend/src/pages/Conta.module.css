@@ -1,0 +1,115 @@
+.titulo {
+  font-size: clamp(2rem, 5vw, 2.6rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+
+.dados {
+  max-width: 520px;
+  margin-top: 24px;
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio-cartao);
+}
+
+.dados div {
+  display: grid;
+  gap: 2px;
+  padding: 14px 18px;
+}
+
+.dados div + div {
+  border-top: 1px solid var(--linha);
+}
+
+.dados dt {
+  font-size: 0.88rem;
+  color: var(--texto-2);
+}
+
+.dados dd {
+  font-size: 1.05rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* "Confirmado", ao lado do email que a pessoa já confirmou (link do email ou Google). */
+.confirmado {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  padding: 2px 10px 2px 6px;
+  margin-left: 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  vertical-align: 2px;
+  background: var(--superficie-2);
+  border-radius: var(--raio-pilula);
+}
+
+.tema {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+  border: 0;
+}
+
+.tema legend {
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.tema label {
+  position: relative;
+  cursor: pointer;
+}
+
+.tema input {
+  position: absolute;
+  opacity: 0;
+}
+
+.tema span {
+  display: grid;
+  place-items: center;
+  min-width: 108px;
+  height: 46px;
+  padding: 0 20px;
+  font-weight: 600;
+  color: var(--texto-2);
+  border: 1.5px solid var(--borda-campo);
+  border-radius: var(--raio-pilula);
+}
+
+.tema input:checked + span {
+  font-weight: 700;
+  color: var(--no-bloco);
+  background: var(--bloco);
+  border-color: var(--bloco);
+}
+
+.tema input:focus-visible + span {
+  outline: 2px solid var(--foco);
+  outline-offset: 2px;
+}
+
+.sair {
+  height: 48px;
+  padding: 0 24px;
+  margin-top: 32px;
+  font-weight: 700;
+  background: transparent;
+  border: 1.5px solid var(--borda-campo);
+  border-radius: var(--raio-pilula);
+}
+
+.apagar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: flex-start;
+  margin-top: 16px;
+}

@@ -1,0 +1,155 @@
+.busca,
+.porcao {
+  display: grid;
+  gap: 12px;
+}
+
+.campoBusca {
+  position: sticky;
+  top: 70px;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  height: 52px;
+  padding: 0 16px;
+  color: var(--texto-2);
+  background: var(--superficie);
+  border: 1.5px solid var(--borda-campo);
+  border-radius: var(--raio-pilula);
+}
+
+.campoBusca:focus-within {
+  border-color: var(--foco);
+  outline: 2px solid var(--foco);
+  outline-offset: 1px;
+}
+
+.campoBusca input {
+  width: 100%;
+  height: 100%;
+  color: var(--texto);
+  background: none;
+  border: 0;
+  outline: none;
+}
+
+.rotulo {
+  margin-top: 4px;
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.dica {
+  color: var(--texto-2);
+}
+
+.lista {
+  list-style: none;
+}
+
+.lista li + li {
+  border-top: 1px solid var(--linha);
+}
+
+.lista button {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  min-height: 56px;
+  padding: 10px 4px;
+  text-align: left;
+  background: none;
+  border: 0;
+}
+
+.nome {
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.por100 {
+  font-size: 0.9rem;
+  color: var(--texto-2);
+}
+
+.fonte {
+  margin-top: 8px;
+  font-size: 0.8rem;
+  color: var(--texto-2);
+}
+
+/* ----- Quantidade ----- */
+.voltar {
+  justify-self: start;
+  min-height: 44px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  background: none;
+  border: 0;
+}
+
+.escolhido {
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.porcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.porcoes button {
+  min-width: 64px;
+  height: 44px;
+  padding: 0 14px;
+  font-weight: 700;
+  color: var(--texto);
+  background: transparent;
+  border: 1.5px solid var(--borda-campo);
+  border-radius: var(--raio-pilula);
+}
+
+.porcoes button[aria-pressed='true'] {
+  color: var(--no-feito);
+  background: var(--feito);
+  border-color: var(--feito);
+}
+
+.valores {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.valores div {
+  padding: 12px 14px;
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio-campo);
+}
+
+.valores dt {
+  font-size: 0.85rem;
+  color: var(--texto-2);
+}
+
+.valores dd {
+  font-size: 1.25rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+.confirmar {
+  width: 100%;
+}
+
+@media (min-width: 600px) {
+  .valores {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

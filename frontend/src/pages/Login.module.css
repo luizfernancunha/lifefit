@@ -1,0 +1,433 @@
+.pagina {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+/* ----- Bloco de marca ----- */
+/* O fundo do bloco corta a linha do pulso, que sai da cena dos mascotes e vai de uma borda à outra. */
+.marca {
+  --pulso: var(--destaque);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 40px 48px 52px;
+  overflow: hidden;
+  color: var(--no-bloco);
+  background: var(--bloco);
+}
+
+/* Texto em cima e os mascotes embaixo, em pé sobre a linha; a cena ocupa o espaço que sobra. */
+.conteudo {
+  display: grid;
+  flex: 1;
+  grid-template-rows: auto minmax(200px, 1fr);
+  gap: 28px;
+}
+
+.marca :focus-visible {
+  outline-color: var(--destaque);
+}
+
+.chamada {
+  max-width: 13ch;
+  font-size: clamp(2.2rem, 4.2vw, 3.5rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.apoio {
+  max-width: 40ch;
+  margin-top: 16px;
+  font-size: 1.05rem;
+  line-height: 1.45;
+  color: var(--no-bloco-2);
+}
+
+/* ----- Mascotes em cena sobre o pulso (pedido do dono em 15/11/2026) ----- */
+
+/* A área da cena: a cena cabe nela sem deformar e fica embaixo, com a base em cima da linha. */
+.palco {
+  display: grid;
+  container-type: size;
+  align-content: end;
+  justify-items: center;
+}
+
+/*
+ * Nana à esquerda, Zaí agachado no meio conferindo o pico, Batida à direita e mais alta.
+ * Posições e larguras em % da cena; as imagens foram montadas num quadro de 1500 × 900.
+ * Texto e cena ficam um embaixo do outro em todas as larguras: lado a lado (como pedia o prompt do dono)
+ * os mascotes ficavam pequenos no canto e o alto do bloco continuava vazio.
+ */
+.cena {
+  --proporcao: 1500 / 900;
+  --nana-x: 0%;
+  --nana-y: 6.7%;
+  --nana-w: 36.3%;
+  --zai-x: 37.3%;
+  --zai-w: 28.2%;
+  --batida-x: 66.3%;
+  --batida-y: 25.6%;
+  --batida-w: 33.7%;
+  --pico-x: 61%;
+  --pico-w: 18%;
+
+  position: relative;
+  width: min(100cqw, 100cqh * var(--proporcao), 820px);
+  aspect-ratio: var(--proporcao);
+  color: var(--destaque);
+}
+
+.cena img {
+  position: absolute;
+  height: auto;
+  user-select: none;
+}
+
+/* Os mascotes ficam parados nesta tela (pedido do dono em 15/11/2026); só o pico da linha pulsa. */
+.nana {
+  bottom: var(--nana-y);
+  left: var(--nana-x);
+  width: var(--nana-w);
+}
+
+.batida {
+  bottom: var(--batida-y);
+  left: var(--batida-x);
+  width: var(--batida-w);
+}
+
+.zai {
+  bottom: 0;
+  left: var(--zai-x);
+  width: var(--zai-w);
+}
+
+/* A linha do pulso: o pico fica na mão do Zaí e as pontas retas saem da cena para os dois lados.
+   O desenho tem a base a 36 de 50 de altura; o deslocamento põe essa base no pé da cena. */
+.linha,
+.pico {
+  position: absolute;
+  bottom: 0;
+  left: var(--pico-x);
+  width: var(--pico-w);
+  height: auto;
+  overflow: visible;
+  translate: 0 28%;
+}
+
+.linha path,
+.pico path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Brilho do pico, exceção à regra da sombra pedida pelo dono. */
+.pico {
+  filter: drop-shadow(0 0 4px var(--pulso-brilho)) drop-shadow(0 0 10px var(--pulso-brilho));
+  animation: brilha 2.8s ease-in-out infinite;
+}
+
+@keyframes brilha {
+  0%,
+  100% {
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Quem pede menos movimento vê o pico sem brilho. */
+@media (prefers-reduced-motion: reduce) {
+  .pico {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/* ----- Formulário ----- */
+.formularios {
+  display: grid;
+  place-items: center;
+  padding: 32px 16px;
+}
+
+.cartao {
+  width: 100%;
+  max-width: 420px;
+  padding: 30px;
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio-cartao);
+}
+
+.cabecalho h1 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.cabecalho p {
+  margin-top: 6px;
+  color: var(--texto-2);
+}
+
+.erro {
+  padding: 10px 14px;
+  margin-top: 18px;
+  font-size: 0.94rem;
+  color: var(--erro);
+  background: var(--erro-fundo);
+  border-radius: var(--raio-campo);
+}
+
+.form {
+  display: grid;
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.campo {
+  display: grid;
+  gap: 6px;
+}
+
+.campo > span,
+.campo > label,
+.tipos legend {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.campo input {
+  width: 100%;
+  height: 50px;
+  padding: 0 16px;
+  background: var(--superficie);
+  border: 1.5px solid var(--borda-campo);
+  border-radius: var(--raio-campo);
+}
+
+.campo input::placeholder {
+  color: var(--texto-2);
+}
+
+.campo input:focus-visible {
+  border-color: var(--foco);
+  outline-offset: 1px;
+}
+
+.senha {
+  position: relative;
+}
+
+.senha input {
+  padding-right: 94px;
+}
+
+.olho {
+  position: absolute;
+  top: 3px;
+  right: 6px;
+  height: 44px;
+  padding: 0 10px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  background: none;
+  border: 0;
+  border-radius: 10px;
+}
+
+.tipos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  border: 0;
+}
+
+.tipos legend {
+  margin-bottom: 6px;
+}
+
+.tipo {
+  position: relative;
+  cursor: pointer;
+}
+
+.tipo input {
+  position: absolute;
+  opacity: 0;
+}
+
+.tipo span {
+  display: grid;
+  place-items: center;
+  height: 46px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--texto-2);
+  border: 1.5px solid var(--borda-campo);
+  border-radius: var(--raio-pilula);
+}
+
+.tipo input:checked + span {
+  font-weight: 700;
+  color: var(--no-bloco);
+  background: var(--bloco);
+  border-color: var(--bloco);
+}
+
+.tipo input:focus-visible + span {
+  outline: 2px solid var(--foco);
+  outline-offset: 2px;
+}
+
+.enviar {
+  height: 54px;
+  margin-top: 4px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--no-destaque);
+  background: var(--destaque);
+  border: 2px solid var(--contorno-destaque);
+  border-radius: var(--raio-pilula);
+}
+
+.enviar:hover:not(:disabled) {
+  filter: brightness(0.95);
+}
+
+.enviar:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.troca {
+  margin-top: 14px;
+  font-size: 0.95rem;
+  color: var(--texto-2);
+  text-align: center;
+}
+
+.troca button {
+  min-height: 44px;
+  font-weight: 700;
+  color: var(--texto);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  background: none;
+  border: 0;
+}
+
+/* ----- Telas estreitas: o bloco vira uma faixa no topo ----- */
+@media (max-width: 860px) {
+  .pagina {
+    grid-template-rows: auto 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* No celular: a chamada em cima e os mascotes logo abaixo, sobre a linha; o formulário vem depois. */
+  .marca {
+    gap: 14px;
+    padding: 18px 20px 26px;
+    border-radius: 0 0 var(--raio-bloco) var(--raio-bloco);
+  }
+
+  .conteudo {
+    grid-template-rows: auto auto;
+    gap: 10px;
+  }
+
+  .chamada {
+    max-width: 18ch;
+    font-size: 1.6rem;
+  }
+
+  .apoio {
+    display: none;
+  }
+
+  .palco {
+    container-type: normal;
+  }
+
+  .cena {
+    width: min(100%, 340px);
+  }
+
+  .formularios {
+    place-items: start center;
+    padding: 20px 16px 40px;
+  }
+
+  .cartao {
+    padding: 24px 20px;
+  }
+}
+
+.campo small {
+  font-size: 0.82rem;
+  color: var(--texto-2);
+}
+
+/* "Esqueci minha senha", embaixo do campo da senha, à direita. */
+.esqueci {
+  display: inline-flex;
+  align-items: center;
+  justify-self: end;
+  min-height: 44px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--texto);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Aceite dos termos e, para aluno, dos dados de saúde: só no "criar conta", logo antes do botão. */
+.aceites {
+  display: grid;
+  gap: 2px;
+}
+
+/* Entrar com o Google: o "ou" entre o formulário e o botão do Google */
+.ou {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 18px 0 14px;
+  font-size: 0.9rem;
+  color: var(--texto-2);
+}
+
+.ou::before,
+.ou::after {
+  flex: 1;
+  height: 1px;
+  content: '';
+  background: var(--linha);
+}
+
+/* O email que veio do Google, no "Falta pouco" e no ligar: emails longos quebram em vez de alargar o cartão */
+.emailDoGoogle {
+  color: var(--texto);
+  overflow-wrap: anywhere;
+}
+
+.aguarde {
+  margin-top: 22px;
+  color: var(--texto-2);
+}

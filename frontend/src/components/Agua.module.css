@@ -1,0 +1,163 @@
+/* Hidratação: cartão como os outros (cor de cartão, contorno fino, sem sombra), com uma gota por meio litro. */
+.agua {
+  max-width: 760px;
+  padding: 16px 18px 18px;
+  margin-top: 16px;
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio-cartao);
+}
+
+/* No painel da direita a distância até o mascote vem do próprio painel. */
+.noPainel {
+  width: 100%;
+  margin-top: 0;
+}
+
+.topo {
+  display: flex;
+  gap: 8px 10px;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+}
+
+.titulo {
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+/* Ação rápida e secundária: contorno, como "Adicionar alimento"; o amarelo fica com o conteúdo da tela. */
+.mais {
+  display: inline-flex;
+  flex-shrink: 0;
+  gap: 4px;
+  align-items: center;
+  height: 44px;
+  padding: 0 14px 0 10px;
+  font-weight: 700;
+  color: var(--texto);
+  font-variant-numeric: tabular-nums;
+  background: transparent;
+  border: 1.5px solid var(--borda-campo);
+  border-radius: var(--raio-pilula);
+}
+
+.mais:hover {
+  border-color: var(--texto);
+}
+
+.mais:disabled {
+  cursor: progress;
+  opacity: 0.65;
+}
+
+.quanto {
+  margin-top: 6px;
+  color: var(--texto-2);
+}
+
+.quanto strong {
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: var(--texto);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Até dez gotas por linha; elas encolhem juntas se o cartão for estreito. Cada uma é um alvo de 44 px de altura,
+   com a gota no meio (a margem negativa alinha a primeira gota com o texto). */
+.gotas {
+  display: grid;
+  grid-template-columns: repeat(var(--colunas), minmax(0, 44px));
+  gap: 2px;
+  margin: 8px 0 0 -8px;
+  list-style: none;
+}
+
+.gota {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: var(--raio-campo);
+}
+
+.gota svg {
+  width: 26px;
+  max-width: 100%;
+  height: 34px;
+  overflow: visible;
+  transition: transform 0.2s ease;
+}
+
+button.gota {
+  cursor: pointer;
+}
+
+button.gota:hover svg {
+  transform: scale(1.1);
+}
+
+button.gota:disabled {
+  cursor: progress;
+}
+
+.vazia,
+.cheia {
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.vazia {
+  fill: var(--gota-vazia);
+  stroke: var(--gota-vazia-contorno);
+}
+
+.cheia {
+  fill: var(--gota);
+  stroke: var(--gota-contorno);
+}
+
+/* "Feito": a cor de feito com o visto amarelo. */
+.bateu {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.visto {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  color: var(--no-feito);
+  background: var(--feito);
+  border-radius: 50%;
+}
+
+.erro {
+  padding: 8px 12px;
+  margin-top: 10px;
+  font-size: 0.95rem;
+  color: var(--erro);
+  background: var(--erro-fundo);
+  border-radius: var(--raio-campo);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gota svg {
+    transition: none;
+  }
+
+  button.gota:hover svg {
+    transform: none;
+  }
+}

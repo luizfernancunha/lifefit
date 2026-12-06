@@ -1,0 +1,332 @@
+/* ----- Celular primeiro: faixa de marca em cima, navegação com ícone e nome embaixo ----- */
+.casca {
+  min-height: 100vh;
+}
+
+.marca {
+  --pulso: var(--destaque);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  color: var(--no-bloco);
+  background: var(--bloco);
+  border-radius: 0 0 var(--raio-bloco) var(--raio-bloco);
+}
+
+.marca :focus-visible {
+  outline-color: var(--destaque);
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: none;
+}
+
+/*
+ * Barra do celular: cada seção é uma coluna com o ícone em cima e o nome embaixo. Os itens dividem a largura por
+ * igual, mas nenhum fica menor que o próprio nome (os curtos cedem espaço aos longos). Se ainda não couber (tela
+ * com menos de uns 355 px, ou o admin, que tem um item a mais), a barra rola de lado, e a Casca deixa a seção
+ * aberta à vista.
+ * A altura que ela ocupa no pé da tela está em --altura-da-barra (tokens.css).
+ */
+.nav {
+  position: fixed;
+  right: 12px;
+  bottom: 12px;
+  left: 12px;
+  z-index: 10;
+  display: flex;
+  padding: 4px;
+  overflow-x: auto;
+  color: var(--texto);
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio-pilula);
+  scrollbar-width: none;
+}
+
+.nav::-webkit-scrollbar {
+  display: none;
+}
+
+/* Por dentro, para a barra que rola não cortar o contorno do foco. */
+.nav :focus-visible {
+  outline-color: var(--foco);
+  outline-offset: -2px;
+}
+
+.item {
+  display: flex;
+  flex: 1 0 0;
+  flex-direction: column;
+  gap: 2px;
+  align-items: center;
+  justify-content: center;
+  min-width: max-content;
+  height: 54px;
+  padding: 0 4px;
+  /* Abaixo de 375 px a letra diminui um pouco, para os seis itens do aluno caberem a partir de uns 355 px. */
+  font-size: clamp(0.66rem, 2.98vw, 0.7rem);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--texto-2);
+  text-decoration: none;
+  white-space: nowrap;
+  border-radius: var(--raio-campo);
+}
+
+/* A seção aberta ganha uma pílula roxa atrás do ícone; o nome fica na cor do texto. */
+.icone {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 28px;
+  border-radius: var(--raio-pilula);
+}
+
+.itemAtivo {
+  font-weight: 700;
+  color: var(--texto);
+}
+
+.itemAtivo .icone {
+  color: var(--no-bloco);
+  background: var(--bloco);
+}
+
+.conta {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--raio-pilula);
+}
+
+.avatar {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--no-destaque);
+  background: var(--destaque);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.contaAtiva .avatar {
+  outline: 2px solid var(--no-bloco);
+  outline-offset: 2px;
+}
+
+/* No celular a conta é só o avatar; o nome aparece na própria tela da conta. */
+.contaTexto,
+.contaSeta {
+  display: none;
+}
+
+.soLeitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.conteudo {
+  max-width: 760px;
+  padding: 24px 16px calc(var(--altura-da-barra) + 24px);
+  margin: 0 auto;
+}
+
+/* ----- Computador: coluna de marca à esquerda ----- */
+@media (min-width: 900px) {
+  .casca {
+    display: grid;
+    grid-template-columns: 252px minmax(0, 1fr);
+  }
+
+  .marca {
+    position: sticky;
+    top: 0;
+    flex-direction: column;
+    gap: 28px;
+    align-items: stretch;
+    justify-content: flex-start;
+    height: 100vh;
+    padding: 24px 16px 16px;
+    border-radius: 0 var(--raio-bloco) var(--raio-bloco) 0;
+  }
+
+  .logo {
+    padding: 0 10px;
+  }
+
+  .nav {
+    position: static;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+    padding: 0;
+    overflow: visible;
+    color: inherit;
+    background: none;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .nav :focus-visible {
+    outline-color: var(--destaque);
+    outline-offset: 2px;
+  }
+
+  .item {
+    flex: none;
+    flex-direction: row;
+    gap: 12px;
+    justify-content: flex-start;
+    height: 46px;
+    padding: 0 16px;
+    font-size: 1rem;
+    color: var(--no-bloco-2);
+    border-radius: var(--raio-pilula);
+  }
+
+  .item:hover {
+    color: var(--no-bloco);
+  }
+
+  /* Na coluna, o ícone vai ao lado do nome, e quem marca a seção aberta é o fundo do item inteiro. */
+  .icone {
+    width: auto;
+    height: auto;
+  }
+
+  /* A seção aberta: o fundo do item inteiro e um traço amarelo à esquerda (pedido do dono em 30/11/2026). */
+  .itemAtivo {
+    position: relative;
+    color: var(--no-bloco);
+    background: var(--bloco-2);
+  }
+
+  .itemAtivo::before {
+    position: absolute;
+    top: 50%;
+    left: 6px;
+    width: 4px;
+    height: 20px;
+    content: '';
+    background: var(--destaque);
+    border-radius: var(--raio-pilula);
+    translate: 0 -50%;
+  }
+
+  .itemAtivo .icone {
+    color: inherit;
+    background: none;
+  }
+
+  /* A conta no pé da coluna, separada da navegação por um fio, com a seta de quem abre uma tela. */
+  .conta {
+    position: relative;
+    padding: 8px 10px;
+    border-radius: 18px;
+  }
+
+  .conta::before {
+    position: absolute;
+    top: -14px;
+    right: 10px;
+    left: 10px;
+    height: 1px;
+    content: '';
+    background: var(--bloco-2);
+  }
+
+  .contaSeta {
+    display: grid;
+    flex: none;
+    margin-left: auto;
+    color: var(--no-bloco-2);
+  }
+
+  .conta:hover .contaSeta,
+  .contaAtiva .contaSeta {
+    color: var(--no-bloco);
+  }
+
+  .conta:hover,
+  .contaAtiva {
+    background: var(--bloco-2);
+  }
+
+  .contaAtiva .avatar {
+    outline: 0;
+  }
+
+  .contaTexto {
+    display: grid;
+    min-width: 0;
+    font-size: 0.82rem;
+    line-height: 1.25;
+    color: var(--no-bloco-2);
+  }
+
+  .contaTexto strong {
+    overflow: hidden;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--no-bloco);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .conteudo {
+    width: 100%;
+    max-width: 920px;
+    padding: 40px 40px 56px;
+    margin: 0;
+  }
+}
+
+/* ----- Tela grande: o espaço que sobrava à direita vira o painel do mascote ----- */
+@media (min-width: 1360px) {
+  .area {
+    display: grid;
+    /* O painel cresce com a tela, mas o conteúdo tem prioridade nas larguras do meio. */
+    grid-template-columns: minmax(0, 920px) clamp(320px, 22vw, 400px);
+    align-items: start;
+    justify-content: center;
+  }
+
+  /* O mascote e, para o aluno, a água de hoje, direto sobre o fundo da página (sem o bloco roxo, pedido do dono em
+     30/11/2026), centrados na altura da tela. A Casca só monta o painel a partir desta largura. */
+  .painel {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    justify-content: safe center;
+    height: min(100vh, 900px);
+    padding: clamp(20px, 5vh, 40px) 40px clamp(20px, 5vh, 40px) 0;
+    /* Em tela muito baixa, o painel rola por dentro em vez de cortar a água. */
+    overflow: hidden auto;
+    scrollbar-width: thin;
+  }
+
+  /* Com a água embaixo, o mascote encolhe nas telas baixas para tudo caber sem rolar (Mascote.module.css). */
+  .painelComAgua {
+    --altura-do-mascote: clamp(140px, calc(100vh - 500px), 300px);
+  }
+}

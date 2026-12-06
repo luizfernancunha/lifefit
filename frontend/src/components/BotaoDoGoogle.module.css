@@ -1,0 +1,30 @@
+.botao {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: 0 20px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--google-texto);
+  text-decoration: none;
+  background: var(--google-fundo);
+  border: 1px solid var(--google-contorno);
+  border-radius: var(--raio-pilula);
+}
+
+.botao:hover {
+  filter: brightness(0.96);
+}
+
+.botao:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 2px;
+}
+
+.logo {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}

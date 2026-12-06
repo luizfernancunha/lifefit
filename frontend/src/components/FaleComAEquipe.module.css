@@ -1,0 +1,21 @@
+.contato {
+  margin-top: 10px;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* Os endereços por extenso, para quem não tem o app de email ou o WhatsApp neste aparelho. */
+.enderecos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-top: 10px;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+  user-select: text;
+}

@@ -1,0 +1,33 @@
+.perguntar {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+  margin-top: 16px;
+}
+
+.cep {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.cep label {
+  width: 11rem;
+}
+
+.escolhido {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  align-items: center;
+  margin-top: 16px;
+}
+
+.escolhido p {
+  color: var(--texto-2);
+}
+
+.escolhido strong {
+  color: var(--texto);
+}

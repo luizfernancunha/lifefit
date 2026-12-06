@@ -1,0 +1,98 @@
+.pagina {
+  min-height: 100vh;
+  max-width: 1160px;
+  padding: 12px 12px 48px;
+  margin: 0 auto;
+}
+
+/* Faixa de marca no topo, como a das páginas públicas. */
+.topo {
+  --pulso: var(--destaque);
+
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px;
+  padding: 10px 14px 10px 24px;
+  color: var(--no-bloco);
+  background: var(--bloco);
+  border-radius: var(--raio-bloco);
+}
+
+.topo :focus-visible {
+  outline-color: var(--destaque);
+}
+
+.sair {
+  min-height: 44px;
+  padding: 0 18px;
+  font-weight: 700;
+  color: var(--no-bloco);
+  background: transparent;
+  border: 1.5px solid var(--no-bloco-2);
+  border-radius: var(--raio-pilula);
+}
+
+/* Centralizada: em tela larga, a coluna estreita à esquerda deixava metade da tela vazia e parecia quebrada. */
+.conteudo {
+  max-width: 640px;
+  padding: 28px 12px 0;
+  margin: 0 auto;
+}
+
+.texto {
+  max-width: 60ch;
+  margin-top: 14px;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--texto-2);
+}
+
+.form {
+  display: grid;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.form button[type='submit'] {
+  justify-self: start;
+  margin-top: 6px;
+}
+
+.recusa {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  margin-top: 32px;
+}
+
+.botoesDaRecusa {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.recusa h2 {
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.recusa p {
+  color: var(--texto-2);
+}
+
+@media (min-width: 860px) {
+  .pagina {
+    padding: 20px 24px 64px;
+  }
+
+  .topo {
+    padding: 12px 20px 12px 40px;
+  }
+
+  .conteudo {
+    padding: 48px 40px 0;
+  }
+}

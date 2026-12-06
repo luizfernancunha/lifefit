@@ -1,0 +1,205 @@
+/* Telas abertas pelos links dos emails e o "Esqueci minha senha": faixa de marca no topo e um cartão no meio. */
+.pagina {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 100vh;
+  max-width: 1160px;
+  padding: 12px 12px 48px;
+  margin: 0 auto;
+}
+
+.topo {
+  --pulso: var(--destaque);
+
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 24px;
+  color: var(--no-bloco);
+  background: var(--bloco);
+  border-radius: var(--raio-bloco);
+}
+
+.topo :focus-visible {
+  outline-color: var(--destaque);
+}
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+.topoLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 4px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.conteudo {
+  display: grid;
+  place-items: start center;
+  padding: 40px 4px 0;
+}
+
+.cartao {
+  display: grid;
+  gap: 16px;
+  width: 100%;
+  max-width: 440px;
+  padding: 30px;
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio-cartao);
+}
+
+.titulo {
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.apoio {
+  color: var(--texto-2);
+}
+
+.ok {
+  color: var(--texto);
+}
+
+.email {
+  overflow-wrap: anywhere;
+}
+
+.erro {
+  padding: 10px 14px;
+  font-size: 0.94rem;
+  color: var(--erro);
+  background: var(--erro-fundo);
+  border-radius: var(--raio-campo);
+}
+
+.form {
+  display: grid;
+  gap: 16px;
+}
+
+.campo {
+  display: grid;
+  gap: 6px;
+}
+
+.campo > span,
+.campo > label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.campo small {
+  font-size: 0.82rem;
+  color: var(--texto-2);
+}
+
+.campo input {
+  width: 100%;
+  height: 50px;
+  padding: 0 16px;
+  background: var(--superficie);
+  border: 1.5px solid var(--borda-campo);
+  border-radius: var(--raio-campo);
+}
+
+.campo input::placeholder {
+  color: var(--texto-2);
+}
+
+.campo input:focus-visible {
+  border-color: var(--foco);
+  outline-offset: 1px;
+}
+
+.senha {
+  position: relative;
+}
+
+.senha input {
+  padding-right: 94px;
+}
+
+.olho {
+  position: absolute;
+  top: 3px;
+  right: 6px;
+  height: 44px;
+  padding: 0 10px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  background: none;
+  border: 0;
+  border-radius: 10px;
+}
+
+/* Botão amarelo sobre fundo claro: leva contorno. */
+.enviar,
+.botao {
+  display: inline-grid;
+  place-items: center;
+  min-height: 54px;
+  padding: 0 24px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--no-destaque);
+  text-decoration: none;
+  background: var(--destaque);
+  border: 2px solid var(--contorno-destaque);
+  border-radius: var(--raio-pilula);
+}
+
+.enviar:hover:not(:disabled),
+.botao:hover {
+  filter: brightness(0.95);
+}
+
+.enviar:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.troca {
+  font-size: 0.95rem;
+  color: var(--texto-2);
+  text-align: center;
+}
+
+.troca a,
+.textoBotao {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  font: inherit;
+  font-weight: 700;
+  color: var(--texto);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  background: none;
+  border: 0;
+}
+
+@media (max-width: 600px) {
+  .conteudo {
+    padding-top: 20px;
+  }
+
+  .cartao {
+    padding: 24px 20px;
+  }
+}

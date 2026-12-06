@@ -1,0 +1,38 @@
+/* A marca de cada série, no editor e no treino: o número nas normais e a letra nos outros tipos (a cor só reforça). */
+.marca {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--texto);
+  background: var(--superficie-2);
+  border: 2px solid transparent;
+  border-radius: 50%;
+}
+
+.marca[data-tipo='AQUECIMENTO'] {
+  background: transparent;
+  border: 2px dashed var(--borda-campo);
+}
+
+.marca[data-tipo='FALHA'] {
+  color: var(--no-bloco);
+  background: var(--bloco);
+}
+
+.marca[data-tipo='DROP'] {
+  color: var(--no-bloco);
+  background: var(--bloco-2);
+}
+
+/* Só para leitor de tela. */
+.soLeitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

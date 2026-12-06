@@ -1,0 +1,163 @@
+/* ----- Lista de fichas ----- */
+.ficha {
+  display: grid;
+  gap: 14px;
+  align-items: center;
+}
+
+.nomeDaFicha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  align-items: center;
+}
+
+.ficha h3 {
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.ficha p {
+  margin-top: 4px;
+  font-size: 0.95rem;
+  color: var(--texto-2);
+}
+
+.ficha .autor {
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.acoesDaFicha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@media (min-width: 640px) {
+  .ficha {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .ficha .acoesDaFicha {
+    justify-content: flex-end;
+  }
+}
+
+.novas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+/* ----- Sem nenhuma ficha ----- */
+.comecar {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.comecar h2 {
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.comecar > p {
+  max-width: 60ch;
+  color: var(--texto-2);
+}
+
+.comecar .nota {
+  padding-top: 12px;
+  font-size: 0.92rem;
+  border-top: 1px solid var(--linha);
+}
+
+/* ----- Logo depois de concluir: o feito, em bloco de marca ----- */
+.concluido {
+  --texto: var(--no-bloco);
+  --texto-2: var(--no-bloco-2);
+
+  padding: 18px 20px;
+  margin-top: 16px;
+  color: var(--no-bloco);
+  background: var(--bloco);
+  border-radius: var(--raio-bloco);
+}
+
+.concluido :focus-visible {
+  outline-color: var(--destaque);
+}
+
+.concluidoRotulo {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-weight: 700;
+  color: var(--no-bloco-2);
+}
+
+/* O visto amarelo de "feito". */
+.visto {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  color: var(--no-feito);
+  background: var(--bloco-2);
+  border-radius: 50%;
+}
+
+.concluido h2 {
+  margin-top: 6px;
+  font-size: clamp(1.6rem, 5vw, 2rem);
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.concluido h2:focus {
+  outline: none;
+}
+
+.numeros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin-top: 14px;
+}
+
+.numeros dt {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--no-bloco-2);
+}
+
+.numeros dd {
+  font-size: 1.35rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.recordes {
+  display: grid;
+  gap: 4px;
+  padding-top: 12px;
+  margin-top: 14px;
+  font-weight: 600;
+  list-style: none;
+  border-top: 1px solid var(--bloco-2);
+}
+
+.fecharResumo {
+  min-height: 44px;
+  padding: 0 18px;
+  margin-top: 14px;
+  font-weight: 700;
+  color: var(--no-bloco);
+  background: transparent;
+  border: 1.5px solid var(--no-bloco-2);
+  border-radius: var(--raio-pilula);
+}

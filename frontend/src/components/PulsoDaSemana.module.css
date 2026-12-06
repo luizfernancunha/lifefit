@@ -1,0 +1,47 @@
+.pulso {
+  max-width: 420px;
+  margin-top: 16px;
+}
+
+.pulso svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.base {
+  stroke: var(--linha);
+  stroke-width: 2;
+}
+
+.batida {
+  stroke: var(--pulso);
+  stroke-width: 2.6;
+}
+
+/* O treino de hoje ainda não acabou: batimento na cor do texto até concluir. */
+.andando {
+  stroke: var(--texto-2);
+  stroke-width: 2.6;
+}
+
+.dias {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--texto-2);
+  text-align: center;
+  list-style: none;
+}
+
+.dias .hoje {
+  font-weight: 800;
+  color: var(--texto);
+}
+
+.pulso p {
+  margin-top: 8px;
+  font-size: 0.88rem;
+  color: var(--texto-2);
+}

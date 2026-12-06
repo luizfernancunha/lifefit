@@ -1,0 +1,189 @@
+/* Início do aluno: treino do dia, dieta de hoje e profissionais. Cores só pelas variáveis de tokens.css. */
+
+/* A caixa mede a largura do conteúdo, não da tela, porque a casca muda de forma em cada largura. */
+.hojeCaixa {
+  margin-top: 20px;
+  container-type: inline-size;
+}
+
+.hoje {
+  display: grid;
+  gap: 12px;
+}
+
+/* Com espaço, treino e dieta ficam lado a lado e com a mesma altura. */
+@container (min-width: 600px) {
+  .hoje {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.treino,
+.dieta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 20px;
+}
+
+/* O treino abre a tela como bloco de marca: é a primeira coisa a fazer no dia. */
+.treino {
+  --pulso: var(--destaque);
+  --foco: var(--destaque);
+  --texto: var(--no-bloco);
+  --texto-2: var(--no-bloco-2);
+  /* O botão de contorno e a barra de progresso na versão clara, sobre o roxo. */
+  --borda-campo: var(--no-bloco-2);
+  --barra-trilho: var(--bloco-2);
+  --barra-cor: var(--no-bloco);
+
+  color: var(--no-bloco);
+  background: var(--bloco);
+  border-radius: var(--raio-bloco);
+}
+
+.dieta {
+  --barra-trilho: var(--linha);
+  --barra-cor: var(--serie);
+
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio-cartao);
+}
+
+.rotulo {
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--texto-2);
+}
+
+/* Nome da ficha: o que se vê primeiro no bloco. */
+.nome {
+  margin-top: 6px;
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.texto {
+  margin-top: 8px;
+}
+
+.detalhe {
+  margin-top: 8px;
+  font-size: 0.95rem;
+  color: var(--texto-2);
+}
+
+/* Os botões ficam no pé do cartão, alinhados entre os dois quando estão lado a lado. */
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 18px;
+  margin-top: auto;
+}
+
+.situacao {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.situacao svg {
+  flex-shrink: 0;
+}
+
+/* "Feito": a cor de feito com o visto amarelo. */
+.visto {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  color: var(--no-feito);
+  background: var(--feito);
+  border-radius: 50%;
+}
+
+.barra {
+  display: block;
+  height: 8px;
+  margin-top: 10px;
+  overflow: hidden;
+  background: var(--barra-trilho);
+  border-radius: var(--raio-pilula);
+}
+
+.barra > span {
+  display: block;
+  height: 100%;
+  background: var(--barra-cor);
+  border-radius: var(--raio-pilula);
+}
+
+/* ----- Dieta: calorias e água lado a lado ----- */
+.medidas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.medida {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--texto-2);
+}
+
+.numero {
+  margin-top: 2px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--texto-2);
+}
+
+.numero strong {
+  display: block;
+  font-size: 1.9rem;
+  font-weight: 900;
+  line-height: 1.05;
+  color: var(--texto);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Celular muito estreito: uma medida embaixo da outra. */
+@container (max-width: 319px) {
+  .medidas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ----- Perto de você ----- */
+.perto {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  max-width: 560px;
+  margin-top: 32px;
+}
+
+.perto h2 {
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.perto p {
+  color: var(--texto-2);
+}
+
+.perto a {
+  margin-top: 6px;
+}

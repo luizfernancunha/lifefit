@@ -1,0 +1,45 @@
+.topo {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  margin-top: 18px;
+}
+
+.papel {
+  margin-top: 6px;
+  font-size: 1.05rem;
+  color: var(--texto-2);
+}
+
+.bio {
+  max-width: 62ch;
+  margin-top: 22px;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  white-space: pre-line;
+}
+
+.pedido {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+  max-width: 560px;
+  margin-top: 24px;
+}
+
+.pedido p {
+  color: var(--texto-2);
+}
+
+.pedido a,
+.pedido strong {
+  font-weight: 600;
+  color: var(--texto);
+}
+
+.pedido .preco {
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--texto);
+}

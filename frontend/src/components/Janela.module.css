@@ -1,0 +1,115 @@
+/* No celular a janela ocupa a tela toda; no computador fica no meio, com o véu atrás. */
+.janela {
+  width: 100%;
+  max-width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  padding: 0;
+  margin: 0;
+  color: var(--texto);
+  background: var(--fundo);
+  border: 0;
+}
+
+.janela::backdrop {
+  background: var(--veu);
+}
+
+.caixa {
+  min-height: 100%;
+}
+
+.topo {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 14px 12px 20px;
+  background: var(--fundo);
+}
+
+.topo h2 {
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.fechar {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--texto);
+  background: var(--superficie-2);
+  border: 0;
+  border-radius: var(--raio-pilula);
+}
+
+.corpo {
+  padding: 0 20px 24px;
+}
+
+@media (min-width: 600px) {
+  .janela {
+    width: min(560px, calc(100% - 32px));
+    height: auto;
+    max-height: 86vh;
+    margin: auto;
+    border-radius: var(--raio-bloco);
+  }
+
+  .caixa {
+    min-height: 0;
+  }
+
+  /* Pouco conteúdo (ver Janela.tsx): do tamanho dele, sem a metade de baixo vazia. */
+  .curta {
+    height: fit-content;
+  }
+}
+
+/* Pergunta curta: presa embaixo no celular, no meio da tela a partir de 600 px. */
+.pequena {
+  /* Com "auto" o <dialog> estica até o alto da tela; "fit-content" fica do tamanho da pergunta. */
+  height: fit-content;
+  max-height: 86dvh;
+  margin: auto 0 0;
+  /* Cor e contorno de cartão: no tema escuro, sobre o véu, a cor do fundo sumia na página. */
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio-bloco) var(--raio-bloco) 0 0;
+}
+
+.pequena .caixa {
+  min-height: 0;
+}
+
+.pequena .topo {
+  position: static;
+  padding: 24px 20px 0;
+  background: transparent;
+}
+
+.pequena .corpo {
+  padding: 0 20px calc(20px + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 600px) {
+  .pequena {
+    width: min(440px, calc(100% - 32px));
+    margin: auto;
+    border-radius: var(--raio-bloco);
+  }
+
+  .pequena .topo {
+    padding: 28px 28px 0;
+  }
+
+  .pequena .corpo {
+    padding: 0 28px 24px;
+  }
+}

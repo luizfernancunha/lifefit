@@ -1,0 +1,30 @@
+/* Cores do boneco e da cena: só pelos tokens --ap-* de styles/tokens.css (as mesmas dos desenhos dos aparelhos). */
+/* A largura vem de quem usa (base.aparelho, base.aparelhoGrande). */
+.figura {
+  display: block;
+  height: auto;
+}
+
+.boneco { fill: var(--ap-boneco); }
+.boneco2 { fill: var(--ap-boneco-2); }
+.estrutura { fill: var(--ap-estrutura); }
+.estrutura2 { fill: var(--ap-estrutura-2); }
+.estofado { fill: var(--ap-estofado); }
+.metal { fill: var(--ap-metal); }
+.peso { fill: var(--ap-peso); }
+.peso2 { fill: var(--ap-peso-2); }
+.chao { fill: var(--ap-chao); }
+.agua { fill: var(--ap-agua); }
+.superficie { fill: var(--ap-boneco); }
+.semFundo { fill: none; }
+.semTraco { stroke: none; }
+
+.traco { stroke: var(--ap-contorno); }
+.tMetal { stroke: var(--ap-metal); }
+.tEstrutura { stroke: var(--ap-estrutura); }
+.tEstrutura2 { stroke: var(--ap-estrutura-2); }
+.tPeso { stroke: var(--ap-peso); }
+.tPeso2 { stroke: var(--ap-peso-2); }
+.tEstofado { stroke: var(--ap-estofado); }
+.tBoneco { stroke: var(--ap-boneco); }
+.tAgua { stroke: var(--ap-agua-2); }

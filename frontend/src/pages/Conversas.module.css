@@ -1,0 +1,354 @@
+.soLeitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ----- Lista ----- */
+.linha {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  color: inherit;
+  text-decoration: none;
+}
+
+.resumo {
+  flex: 1;
+  min-width: 0;
+}
+
+.resumo strong {
+  display: block;
+  font-weight: 800;
+}
+
+.resumo span {
+  display: block;
+  overflow: hidden;
+  font-size: 0.92rem;
+  color: var(--texto-2);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Contagem de novas: é a vez de ler, então leva o amarelo. */
+.naoLidas {
+  display: grid;
+  place-items: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 8px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--no-destaque);
+  background: var(--destaque);
+  border: 1.5px solid var(--contorno-destaque);
+  border-radius: var(--raio-pilula);
+}
+
+/* ----- Conversa ----- */
+/*
+ * No celular a conversa ocupa pelo menos a altura que sobra na tela, para o campo de escrever ficar embaixo
+ * mesmo com poucas mensagens: tira a faixa de marca (68 px) e o respiro de cima (24 px), e entra 24 px no
+ * espaço da navegação (96 px), terminando onde o campo fica preso (72 px do fim da tela).
+ */
+.conversa {
+  display: flex;
+  flex-direction: column;
+  max-width: 680px;
+  min-height: calc(100dvh - 164px);
+  margin-bottom: -24px;
+}
+
+.voltar {
+  align-self: flex-start;
+}
+
+.topo {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding-bottom: 14px;
+  margin-top: 14px;
+  border-bottom: 1px solid var(--linha);
+}
+
+.topo h1 {
+  font-size: 1.5rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+/* Só o papel, ao lado do nome: as iniciais do avatar também são um span e têm a cor delas. */
+.topo div span {
+  font-size: 0.9rem;
+  color: var(--texto-2);
+}
+
+/* position: relative segura dentro da lista os textos só para leitor de tela (position: absolute) de cada balão:
+   sem isso, quando a lista rola (no computador), eles escapam e esticam a página. */
+.fio {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 0;
+}
+
+/* Poucas mensagens ficam embaixo, perto do campo. É a margem automática, e não justify-content: flex-end,
+   porque esta corta o começo da lista quando ela rola. */
+.fio > :first-child {
+  margin-top: auto;
+}
+
+.vazio {
+  padding: 24px 0;
+  color: var(--texto-2);
+  text-align: center;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+}
+
+.dia {
+  align-self: center;
+  margin: 10px 0 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--texto-2);
+}
+
+/* O balão é um botão: tocar nele abre as opções da mensagem (copiar, editar, apagar). */
+.balao {
+  align-self: flex-start;
+  max-width: min(78%, 480px);
+  padding: 10px 14px 6px;
+  color: var(--texto);
+  text-align: left;
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: 20px 20px 20px 6px;
+  /* Ao rolar até um balão (o que está sendo editado), ele fica acima do campo preso e da navegação do celular. */
+  scroll-margin: 12px 0 calc(var(--altura-da-barra) + 148px);
+}
+
+.balao:hover {
+  border-color: var(--borda-campo);
+}
+
+.balao:focus-visible {
+  outline: 2px solid var(--foco);
+  outline-offset: 2px;
+}
+
+.texto {
+  display: block;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.rodape {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.75rem;
+  color: var(--texto-2);
+  text-align: right;
+}
+
+.minha {
+  align-self: flex-end;
+  color: var(--no-bloco);
+  background: var(--bloco);
+  border-color: var(--bloco);
+  border-radius: 20px 20px 6px 20px;
+}
+
+.minha:hover {
+  border-color: var(--bloco);
+}
+
+.minha .rodape {
+  color: inherit;
+  opacity: 0.75;
+}
+
+/* Apagada para todos: sem cor, contorno tracejado e o aviso no lugar do texto, dos dois lados. */
+.apagada,
+.minha.apagada {
+  color: var(--texto-2);
+  background: transparent;
+  border: 1.5px dashed var(--borda-campo);
+}
+
+.minha.apagada .rodape {
+  color: var(--texto-2);
+  opacity: 1;
+}
+
+/* Ao chegar mensagem, a tela rola até aqui. A margem deixa a última mensagem acima do campo preso
+   (campo de cerca de 66 px mais a navegação), e não escondida atrás dele. */
+.fim {
+  scroll-margin-bottom: calc(var(--altura-da-barra) + 78px);
+}
+
+/* O campo fica preso embaixo, logo acima da navegação do celular. */
+.envio {
+  position: sticky;
+  bottom: var(--altura-da-barra);
+  padding: 10px 0;
+  background: var(--fundo);
+}
+
+/* Tampa o vão até o fim da tela, para as mensagens não aparecerem em volta da navegação. */
+.envio::after {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: 0;
+  height: var(--altura-da-barra);
+  content: '';
+  background: var(--fundo);
+}
+
+/* "Texto copiado.": vazio, não ocupa espaço, mas continua na página para o leitor de tela anunciar. */
+.situacao {
+  margin-bottom: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--texto-2);
+}
+
+.situacao:empty {
+  margin: 0;
+}
+
+/* Faixa em cima do campo enquanto edita: o texto de antes e o botão de desistir. */
+.edicao {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 6px 6px 6px 16px;
+  margin-bottom: 8px;
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio-campo);
+}
+
+.edicao div {
+  flex: 1;
+  min-width: 0;
+}
+
+.edicao strong {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.edicao span {
+  display: block;
+  overflow: hidden;
+  font-size: 0.85rem;
+  color: var(--texto-2);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.edicao button {
+  flex-shrink: 0;
+}
+
+.linhaEnvio {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+/* Cresce com o texto até 160 px nos navegadores que já entendem field-sizing (nos outros, rola por dentro). */
+.linhaEnvio textarea {
+  flex: 1;
+  field-sizing: content;
+  min-height: 46px;
+  max-height: 160px;
+  padding: 11px 16px;
+  font: inherit;
+  color: var(--texto);
+  resize: vertical;
+  background: var(--superficie);
+  border: 1.5px solid var(--borda-campo);
+  border-radius: var(--raio-campo);
+}
+
+.linhaEnvio textarea:focus-visible {
+  outline: 2px solid var(--foco);
+  outline-offset: 1px;
+}
+
+/* ----- Opções de uma mensagem (janela pequena) ----- */
+.previa {
+  display: -webkit-box;
+  margin-top: 10px;
+  overflow: hidden;
+  color: var(--texto-2);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+}
+
+.prazo {
+  margin-top: 10px;
+  font-size: 0.9rem;
+  color: var(--texto-2);
+}
+
+/* Um por linha, da largura da janela. */
+.opcoes {
+  display: grid;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+/*
+ * No computador a conversa tem a altura da tela: o nome do contato fica em cima, o campo embaixo, e só as
+ * mensagens rolam. Tira o respiro de cima (40 px) e entra 36 dos 56 px de baixo, para o campo ficar a 20 px
+ * do fim da tela.
+ */
+@media (min-width: 900px) {
+  .conversa {
+    height: calc(100dvh - 60px);
+    min-height: 360px;
+    margin-bottom: -36px;
+  }
+
+  .fio {
+    min-height: 0;
+    padding-right: 6px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .fim {
+    scroll-margin-bottom: 0;
+  }
+
+  .balao {
+    scroll-margin-bottom: 12px;
+  }
+
+  .envio {
+    position: static;
+    padding: 10px 0 0;
+  }
+
+  .envio::after {
+    content: none;
+  }
+}

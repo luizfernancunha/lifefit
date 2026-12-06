@@ -1,0 +1,643 @@
+.pagina {
+  max-width: 1160px;
+  padding: 12px 12px 0;
+  margin: 0 auto;
+}
+
+/* ----- Abertura: bloco de marca ----- */
+.bloco {
+  --pulso: var(--destaque);
+
+  position: relative;
+  padding: 14px 24px 84px;
+  overflow: hidden;
+  color: var(--no-bloco);
+  background: var(--bloco);
+  border-radius: var(--raio-bloco);
+}
+
+.bloco :focus-visible {
+  outline-color: var(--destaque);
+}
+
+.topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.entrar {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 4px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.titulo {
+  max-width: 14ch;
+  margin-top: 28px;
+  font-size: clamp(34px, 7.2vw, 76px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.texto {
+  max-width: 46ch;
+  margin-top: 16px;
+  font-size: clamp(16px, 1.6vw, 19px);
+  line-height: 1.45;
+  color: var(--no-bloco-2);
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.botao,
+.botaoVazado,
+.botaoClaro,
+.botaoSecundario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 50px;
+  padding: 0 24px;
+  font-size: 16px;
+  text-decoration: none;
+  border-radius: var(--raio-pilula);
+}
+
+.botao,
+.botaoClaro {
+  font-weight: 800;
+  color: var(--no-destaque);
+  background: var(--destaque);
+  border: 0;
+}
+
+/* Amarelo sobre fundo claro leva contorno. */
+.botaoClaro {
+  border: 2px solid var(--contorno-destaque);
+}
+
+.botao:hover,
+.botaoClaro:hover {
+  filter: brightness(0.95);
+}
+
+.botaoVazado {
+  font-weight: 700;
+  border: 2px solid var(--no-bloco);
+}
+
+.botaoSecundario {
+  font-weight: 700;
+  background: none;
+  border: 2px solid var(--texto);
+}
+
+/* O pulso da marca atravessa a base do bloco. É o único enfeite. */
+.pulso {
+  position: absolute;
+  right: 0;
+  bottom: 16px;
+  left: 0;
+  width: 100%;
+  height: 46px;
+  color: var(--destaque);
+}
+
+/* ----- Seções ----- */
+.secao {
+  padding: 56px 12px 0;
+  scroll-margin-top: 12px;
+}
+
+.subtitulo {
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+
+.apoio {
+  margin-top: 8px;
+  font-size: 17px;
+  color: var(--texto-2);
+}
+
+/* ----- Como funciona: uma sequência, com a linha ligando os números ----- */
+.passos {
+  display: grid;
+  gap: 28px;
+  margin-top: 28px;
+  list-style: none;
+}
+
+.passo {
+  position: relative;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 16px;
+  align-content: start;
+}
+
+.passo:not(:last-child)::after {
+  position: absolute;
+  top: 50px;
+  bottom: -22px;
+  left: 21px;
+  width: 2px;
+  content: '';
+  background: var(--linha);
+}
+
+.numero {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--no-bloco);
+  background: var(--bloco);
+  border-radius: var(--raio-pilula);
+}
+
+.passo h3 {
+  margin-top: 8px;
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.passo p {
+  max-width: 38ch;
+  margin-top: 6px;
+  color: var(--texto-2);
+}
+
+/* ----- Profissionais ----- */
+.lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+  margin-top: 24px;
+  list-style: none;
+}
+
+.cartao {
+  position: relative;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  min-width: 0;
+  padding: 16px;
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio-cartao);
+}
+
+.foto {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  font-size: 19px;
+  font-weight: 800;
+  background: var(--superficie-2);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio-pilula);
+  object-fit: cover;
+}
+
+.quem {
+  min-width: 0;
+}
+
+.quem h3 {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+/* O nome leva ao perfil, e a área clicável é o cartão inteiro. */
+.quem h3 a {
+  text-decoration: none;
+}
+
+.quem h3 a::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  border-radius: var(--raio-cartao);
+}
+
+.quem h3 a:focus-visible {
+  outline: none;
+}
+
+.quem h3 a:focus-visible::after {
+  outline: 2px solid var(--foco);
+  outline-offset: 2px;
+}
+
+.cartao:hover {
+  border-color: var(--borda-campo);
+}
+
+.cartao:hover h3 a {
+  text-decoration: underline;
+}
+
+.quem p {
+  margin-top: 2px;
+  font-size: 15px;
+  color: var(--texto-2);
+}
+
+.convite {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 24px;
+  font-size: 17px;
+}
+
+/* Carregando, erro e lista vazia usam a mesma caixa. */
+.aviso {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  padding: 24px;
+  margin-top: 24px;
+  color: var(--texto-2);
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio-cartao);
+}
+
+.aviso a,
+.aviso button {
+  margin-top: 8px;
+}
+
+.avisoTitulo {
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--texto);
+}
+
+/* ----- Rodapé ----- */
+.rodape {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 12px 32px;
+  margin-top: 64px;
+  border-top: 1px solid var(--linha);
+}
+
+.rodape p {
+  margin-top: 6px;
+  font-size: 15px;
+  color: var(--texto-2);
+}
+
+.rodape .fornecedor {
+  font-size: 13px;
+}
+
+.rodapeLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+
+.rodapeLinks a,
+.rodapeLinks button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  background: none;
+  border: 0;
+}
+
+/* ----- Telas largas ----- */
+@media (min-width: 860px) {
+  .pagina {
+    padding: 20px 24px 0;
+  }
+
+  .bloco {
+    padding: 20px 56px 128px;
+  }
+
+  .titulo {
+    margin-top: 64px;
+  }
+
+  .pulso {
+    bottom: 36px;
+    height: 56px;
+  }
+
+  .secao {
+    padding: 88px 32px 0;
+  }
+
+  .passos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+    margin-top: 36px;
+  }
+
+  .passo {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .passo:not(:last-child)::after {
+    top: 21px;
+    right: -26px;
+    bottom: auto;
+    left: 56px;
+    width: auto;
+    height: 2px;
+  }
+
+  .rodape {
+    padding: 32px 32px 40px;
+    margin-top: 96px;
+  }
+}
+
+/* ----- Abertura em duas colunas: título empilhado e vitrine do produto ----- */
+.abertura {
+  display: grid;
+  gap: 32px;
+  margin-top: 28px;
+}
+
+.abertura .titulo {
+  max-width: none;
+  margin-top: 0;
+  font-size: clamp(34px, 6vw, 64px);
+  text-wrap: wrap;
+}
+
+/* Três linhas curtas em lilás e a última em branco: a ênfase vem do contraste, sem cor extra. */
+.titulo span,
+.titulo strong {
+  display: block;
+  font-weight: 900;
+}
+
+.titulo span {
+  color: var(--no-bloco-2);
+}
+
+.vitrine {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-content: center;
+}
+
+.amostra {
+  padding: 16px;
+  color: var(--texto);
+  background: var(--superficie);
+  border-radius: 20px;
+}
+
+.amostra small {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--texto-2);
+}
+
+.amostra b {
+  display: block;
+  margin-top: 2px;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.amostra p {
+  margin-top: 4px;
+  font-size: 13.5px;
+  color: var(--texto-2);
+}
+
+.amostraTreino {
+  grid-column: 1 / -1;
+}
+
+/* Zaí, o mascote, em pé sobre o cartão do treino: a margem negativa anula o espaço entre os dois,
+   e os tênis (a borda de baixo da imagem) encostam na borda de cima do cartão. */
+.zai {
+  position: relative;
+  z-index: 1;
+  grid-column: 1 / -1;
+  margin-bottom: -12px;
+}
+
+.amostraPeso b {
+  font-size: 30px;
+}
+
+.amostraPeso svg {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  stroke: var(--serie);
+}
+
+.bolas {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.bolas i {
+  width: 34px;
+  height: 34px;
+  border: 2px solid var(--linha);
+  border-radius: 50%;
+}
+
+.bolas .bolaFeita {
+  background: var(--feito);
+  border-color: var(--feito);
+}
+
+.bolas .bolaVez {
+  background: var(--destaque);
+  border-color: var(--contorno-destaque);
+}
+
+@media (min-width: 860px) {
+  .abertura {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: 48px;
+    align-items: center;
+    margin-top: 40px;
+  }
+
+  /* Cartões desencontrados, como na referência: o de peso desce e o de pedido sobe. */
+  .amostraPeso {
+    transform: translateY(14px);
+  }
+
+  .amostraPedido {
+    transform: translateY(-10px);
+  }
+}
+
+/* ----- Títulos de seção empilhados, no mesmo desenho da abertura ----- */
+.empilhado {
+  font-size: clamp(30px, 5vw, 56px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.015em;
+}
+
+.empilhado span,
+.empilhado strong {
+  display: block;
+  font-weight: 900;
+}
+
+.empilhado span {
+  color: var(--texto-2);
+}
+
+/* ----- Como funciona: cada passo com uma amostra do produto em cima ----- */
+.passos {
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.passo {
+  display: block;
+  padding: 16px 16px 22px;
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio-cartao);
+}
+
+.passo:not(:last-child)::after {
+  content: none;
+}
+
+.passoAmostra {
+  display: grid;
+  min-height: 168px;
+  padding: 18px;
+  place-items: center;
+  background: var(--bloco);
+  border-radius: 18px;
+}
+
+.passoAmostra .amostra {
+  width: min(100%, 250px);
+}
+
+.passo .numero {
+  margin-top: 18px;
+}
+
+.passo h3 {
+  margin-top: 12px;
+  font-size: 24px;
+  line-height: 1.08;
+}
+
+.preco {
+  font-weight: 700;
+  color: var(--texto);
+}
+
+/* ----- Chamada final: bloco de marca fechando a página ----- */
+.chamadaFinal {
+  padding: 40px 24px;
+  margin: 64px 0 0;
+  color: var(--no-bloco);
+  background: var(--bloco);
+  border-radius: var(--raio-bloco);
+}
+
+.chamadaFinal :focus-visible {
+  outline-color: var(--destaque);
+}
+
+.chamadaFinal .empilhado span {
+  color: var(--no-bloco-2);
+}
+
+.rodape {
+  margin-top: 24px;
+  border-top: 0;
+}
+
+@media (min-width: 860px) {
+  .passos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .chamadaFinal {
+    padding: 72px 56px;
+    margin-top: 96px;
+  }
+}
+
+/* Aviso depois de apagar a conta (ApagarConta recarrega o site em "/?conta=apagada"). */
+.contaApagada {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 12px 12px 20px;
+  margin-bottom: 12px;
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio-cartao);
+}
+
+.contaApagada p {
+  color: var(--texto-2);
+}
+
+.contaApagada strong {
+  color: var(--texto);
+}
+
+.contaApagada button {
+  min-height: 44px;
+  padding: 0 18px;
+  font-weight: 700;
+  background: transparent;
+  border: 1.5px solid var(--borda-campo);
+  border-radius: var(--raio-pilula);
+}

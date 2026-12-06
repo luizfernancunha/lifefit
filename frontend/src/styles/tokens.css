@@ -1,0 +1,142 @@
+/*
+ * Direção visual "Açaí": única fonte de cores, letra e raios do front.
+ * Os nomes dizem o papel de cada cor, não a cor em si, para o tema escuro poder trocá-las.
+ * Regras de uso: cor chapada (sem degradê e sem sombra); amarelo só no que pede ação ou é a vez de fazer.
+ */
+:root {
+  /* Fundos e textos */
+  --fundo: #f3edf7;
+  --superficie: #ffffff;
+  --superficie-2: #f3edf7;
+  --texto: #2a0c3a;
+  --texto-2: #6b5876;
+  --linha: #e2d5ea;
+  --borda-campo: #8f7a9c;
+
+  /* Bloco de marca: roxo-açaí, com texto claro por cima */
+  --bloco: #3a0f4f;
+  --bloco-2: #57256f;
+  --no-bloco: #ffffff;
+  --no-bloco-2: #dcc6ea;
+
+  /* Destaque: amarelo-banana */
+  --destaque: #ffd43b;
+  --no-destaque: #3a0f4f;
+  --contorno-destaque: #3a0f4f;
+
+  /* Estados */
+  --feito: #3a0f4f;
+  --no-feito: #ffd43b;
+  --foco: #7a35b8;
+  --erro: #b3261e;
+  --erro-fundo: #fdecea;
+
+  /* Pulso da marca e gráficos (a cor da série foi validada para cada tema) */
+  --pulso: #7a35b8;
+  --serie: #7a35b8;
+  --grade: #ece3f1;
+  /* Macronutrientes na Visão geral da Dieta: três tons do açaí, do mais escuro ao mais claro (proteína, carboidrato,
+     gordura), sempre com o nome escrito junto */
+  --macro-proteina: #3a0f4f;
+  --macro-carboidrato: #8a4cc4;
+  --macro-gordura: #cfaee8;
+  /* Gotas do cartão de água: o azul do desenho que o dono mandou em 30/11/2026 (exceção pedida por ele: água é azul) */
+  --gota: #6ba8e5;
+  --gota-contorno: #4a89c8;
+  --gota-vazia: #e5e9f0;
+  --gota-vazia-contorno: #9db8d6;
+  /* Véu atrás de janelas abertas por cima da tela */
+  --veu: rgba(42, 12, 58, 0.55);
+  /* Mascotes do painel: sombra no chão e brilho atrás deles ao passar o mouse, sobre o fundo da página
+     (exceção à regra da sombra e do degradê, pedida pelo dono) */
+  --mascote-sombra: rgba(42, 12, 58, 0.3);
+  --mascote-brilho: rgba(255, 212, 59, 0.32);
+  --mascote-brilho-borda: rgba(154, 89, 196, 0.14);
+  /* Brilho do pico do pulso na tela de login, no compasso do Zaí */
+  --pulso-brilho: rgba(255, 212, 59, 0.8);
+  /* Botão "Entrar com o Google": as cores do logo G e do botão seguem as regras de marca do Google (botão claro
+     no tema claro, escuro no escuro). Só para esse botão. */
+  --google-azul: #4285f4;
+  --google-verde: #34a853;
+  --google-amarelo: #fbbc05;
+  --google-vermelho: #ea4335;
+  --google-fundo: #ffffff;
+  --google-contorno: #747775;
+  --google-texto: #1f1f1f;
+
+  /* Desenhos dos aparelhos (components/Aparelho.tsx). Exceção pedida pelo dono: as anilhas e placas são amarelas
+     mesmo sem pedir ação, e tudo tem contorno escuro. */
+  --ap-estrutura: #4a1a63;
+  --ap-estrutura-2: #8a5aa8;
+  --ap-estofado: #7a35b8;
+  --ap-metal: #b8a8c4;
+  --ap-peso: #ffd43b;
+  --ap-peso-2: #f0b400;
+  --ap-contorno: #1e0829;
+  --ap-chao: #e2d5ea;
+  /* O boneco que faz os exercícios (components/Boneco.tsx): o lado de cá claro, o de lá um tom abaixo. */
+  --ap-boneco: #ffffff;
+  --ap-boneco-2: #d9c7e6;
+  --ap-agua: #d6cbee;
+  --ap-agua-2: #8a5aa8;
+
+  --fonte: 'Gabarito Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --raio-bloco: 28px;
+  --raio-cartao: 24px;
+  --raio-campo: 14px;
+  --raio-pilula: 999px;
+
+  /* Espaço que a navegação do celular ocupa no pé da tela (a barra e a folga em volta). O que fica preso embaixo
+     (campo da conversa, descanso do treino) para logo acima dela. Mudou a barra (Casca.module.css), mude aqui. */
+  --altura-da-barra: 82px;
+}
+
+:root[data-theme='dark'] {
+  --fundo: #150a1c;
+  --superficie: #221030;
+  --superficie-2: #2f1a40;
+  --texto: #f4eef8;
+  --texto-2: #bba8c8;
+  --linha: #3c2450;
+  --borda-campo: #7a6189;
+
+  --bloco: #43135c;
+  --bloco-2: #5c2a76;
+
+  --contorno-destaque: #ffd43b;
+
+  --feito: #5c2a76;
+  --foco: #ffd43b;
+  --erro: #ffb4ab;
+  --erro-fundo: #3a1512;
+
+  --pulso: #ffd43b;
+  --serie: #a56fe0;
+  --grade: #33203f;
+  --macro-proteina: #f1e4fa;
+  --macro-carboidrato: #b07fe8;
+  --macro-gordura: #6e3f94;
+  --gota: #5b9be0;
+  --gota-contorno: #8ec0f2;
+  --gota-vazia: #252338;
+  --gota-vazia-contorno: #5f7a9e;
+  --veu: rgba(5, 2, 8, 0.7);
+  --mascote-sombra: rgba(0, 0, 0, 0.6);
+  --mascote-brilho: rgba(255, 212, 59, 0.2);
+  --mascote-brilho-borda: rgba(165, 111, 224, 0.2);
+
+  --google-fundo: #131314;
+  --google-contorno: #8e918f;
+  --google-texto: #e3e3e3;
+
+  --ap-estrutura: #dcc6ea;
+  --ap-estrutura-2: #b392cc;
+  --ap-estofado: #a56fe0;
+  --ap-metal: #8a7499;
+  --ap-contorno: #0b0410;
+  --ap-chao: #3c2450;
+  --ap-boneco: #fbf6ff;
+  --ap-boneco-2: #b9a2cc;
+  --ap-agua: #3a2a5c;
+  --ap-agua-2: #b392cc;
+}

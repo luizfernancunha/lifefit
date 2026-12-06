@@ -1,0 +1,49 @@
+/* "Confirme seu email": ícone num círculo, título, texto e o botão embaixo (como os avisos de "Seus profissionais"). */
+.aviso {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px 14px;
+  align-items: start;
+  margin-top: 16px;
+}
+
+.icone {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  background: var(--superficie-2);
+  border-radius: 50%;
+}
+
+.texto h2 {
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.texto p {
+  margin-top: 4px;
+  font-size: 0.95rem;
+  color: var(--texto-2);
+}
+
+.texto strong {
+  color: var(--texto);
+  overflow-wrap: anywhere;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  gap: 8px;
+}
+
+/* A resposta do "Mandar um link novo" (o link foi, ou o erro), na largura toda. */
+.resposta {
+  grid-column: 1 / -1;
+  margin-top: 0;
+  font-size: 0.95rem;
+}

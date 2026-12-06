@@ -1,0 +1,85 @@
+.fichaTopo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.fichaTopo h3 {
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.autor {
+  margin-top: 4px;
+  font-size: 0.9rem;
+  color: var(--texto-2);
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.resumo {
+  margin-top: 12px;
+  list-style: none;
+}
+
+.resumo li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-top: 1px solid var(--linha);
+}
+
+.nomeDoExercicio {
+  flex: 1 1 8rem;
+}
+
+.resumo li span:last-child {
+  font-variant-numeric: tabular-nums;
+  color: var(--texto-2);
+}
+
+.nova {
+  margin-top: 16px;
+}
+
+/* Dados do aluno: uma linha por dado, como o resumo das fichas. */
+.dados div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-top: 1px solid var(--linha);
+}
+
+.dados div:first-child {
+  padding-top: 0;
+  border-top: none;
+}
+
+.dados div:last-child {
+  padding-bottom: 0;
+}
+
+.dados dt {
+  color: var(--texto-2);
+}
+
+.dados dd {
+  font-weight: 600;
+}
+
+.dados dd.semValor {
+  font-weight: 400;
+  color: var(--texto-2);
+}

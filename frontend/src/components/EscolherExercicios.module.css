@@ -1,0 +1,132 @@
+.escolher {
+  display: grid;
+  gap: 14px;
+}
+
+.campoBusca {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  height: 52px;
+  padding: 0 16px;
+  color: var(--texto-2);
+  background: var(--superficie);
+  border: 1.5px solid var(--borda-campo);
+  border-radius: var(--raio-pilula);
+}
+
+.campoBusca:focus-within {
+  border-color: var(--foco);
+  outline: 2px solid var(--foco);
+  outline-offset: 1px;
+}
+
+.campoBusca input {
+  width: 100%;
+  height: 100%;
+  color: var(--texto);
+  background: none;
+  border: 0;
+  outline: none;
+}
+
+.grupos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.grupos button {
+  min-height: 44px;
+  padding: 0 16px;
+  font-weight: 700;
+  color: var(--texto);
+  background: transparent;
+  border: 1.5px solid var(--borda-campo);
+  border-radius: var(--raio-pilula);
+}
+
+.grupos button[aria-pressed='true'] {
+  color: var(--no-bloco);
+  background: var(--bloco);
+  border-color: var(--bloco);
+}
+
+.dica {
+  color: var(--texto-2);
+}
+
+.lista {
+  list-style: none;
+}
+
+.lista li + li {
+  border-top: 1px solid var(--linha);
+}
+
+.lista button {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  min-height: 60px;
+  padding: 8px 4px;
+  text-align: left;
+  background: none;
+  border: 0;
+}
+
+.lista button:disabled {
+  cursor: default;
+}
+
+.textos {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+}
+
+.nome {
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.detalhe {
+  font-size: 0.9rem;
+  color: var(--texto-2);
+}
+
+/* Caixa redonda à direita; marcada, na cor de "feito" com o visto amarelo. */
+.caixa {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 2px solid var(--borda-campo);
+  border-radius: 50%;
+}
+
+.marcada {
+  color: var(--no-feito);
+  background: var(--feito);
+  border-color: var(--feito);
+}
+
+.lista button:disabled .marcada {
+  opacity: 0.55;
+}
+
+/* Preso no pé da janela: dá para escolher vários e adicionar sem rolar até o fim. */
+.rodape {
+  position: sticky;
+  bottom: 0;
+  padding: 12px 0 calc(4px + env(safe-area-inset-bottom));
+  background: var(--fundo);
+  border-top: 1px solid var(--linha);
+}
+
+.rodape button {
+  width: 100%;
+}

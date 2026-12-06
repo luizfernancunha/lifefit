@@ -1,0 +1,311 @@
+/* Botão com cara de link, porque pergunta antes de sair quando há mudança. */
+.voltar {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  min-height: 44px;
+  margin-bottom: 4px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  background: none;
+  border: 0;
+}
+
+.editor {
+  display: grid;
+  gap: 16px;
+  max-width: 680px;
+  margin-top: 20px;
+}
+
+.blocos {
+  display: grid;
+  gap: 12px;
+  list-style: none;
+}
+
+.blocoTopo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.blocoTitulo {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.blocoNome {
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.blocoGrupo {
+  margin-top: 2px;
+  font-size: 0.9rem;
+  color: var(--texto-2);
+}
+
+.blocoAcoes {
+  display: flex;
+  gap: 2px;
+  margin-right: -8px;
+}
+
+.blocoAcoes button,
+.textoBotao {
+  min-height: 44px;
+  padding: 0 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  background: none;
+  border: 0;
+}
+
+.blocoAcoes button:disabled {
+  color: var(--texto-2);
+  text-decoration: none;
+  cursor: default;
+  opacity: 0.6;
+}
+
+.opcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.textoBotao {
+  padding: 0 4px;
+}
+
+.descanso {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.descanso span {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.descanso select {
+  height: 44px;
+  padding: 0 14px;
+  font-weight: 600;
+  background: var(--superficie-2);
+  border: 1.5px solid var(--borda-campo);
+  border-radius: var(--raio-pilula);
+}
+
+.observacao {
+  margin-top: 10px;
+}
+
+/* ----- Séries em linhas: marca do tipo, repetições (ou tempo), carga e tirar ----- */
+.series {
+  display: grid;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.linha {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) minmax(0, 1fr) 44px;
+  gap: 8px;
+  align-items: center;
+}
+
+.linhaTempo {
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+}
+
+.cabeca {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--texto-2);
+  text-align: center;
+}
+
+/* No editor a marca é um botão (abre o tipo da série): o mesmo círculo de series.module.css, com 44 px.
+   Duas classes no seletor, para valer sobre a de series.module.css qualquer que seja a ordem do CSS gerado. */
+.linha .marca,
+.tipos .marca {
+  width: 44px;
+  height: 44px;
+}
+
+.numero {
+  width: 100%;
+  height: 46px;
+  padding: 0 8px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  background: var(--superficie);
+  border: 1.5px solid var(--borda-campo);
+  border-radius: var(--raio-campo);
+}
+
+.numero::placeholder {
+  font-weight: 500;
+  color: var(--texto-2);
+}
+
+.numero:focus-visible {
+  border-color: var(--foco);
+  outline-offset: 1px;
+}
+
+.numero[aria-invalid='true'] {
+  border-color: var(--erro);
+  border-width: 2px;
+}
+
+.tirar {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--texto-2);
+  background: none;
+  border: 0;
+  border-radius: var(--raio-pilula);
+}
+
+.tirar:disabled {
+  cursor: default;
+  opacity: 0.35;
+}
+
+.maisSerie {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 10px;
+  font-weight: 700;
+  background: var(--superficie-2);
+  border: 0;
+  border-radius: var(--raio-pilula);
+}
+
+.maisSerie:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.adicionar {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 52px;
+  font-weight: 800;
+  background: transparent;
+  border: 1.5px solid var(--borda-campo);
+  border-radius: var(--raio-pilula);
+}
+
+.legenda {
+  font-size: 0.88rem;
+  color: var(--texto-2);
+}
+
+.botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ----- Janela do tipo da série ----- */
+.tipoDe {
+  margin-top: 4px;
+  color: var(--texto-2);
+}
+
+.tipos {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.tipos button {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 28px;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  min-height: 64px;
+  padding: 8px 14px 8px 10px;
+  text-align: left;
+  background: transparent;
+  border: 1.5px solid var(--linha);
+  border-radius: var(--raio-campo);
+}
+
+/* A escolhida: contorno na cor do texto (o roxo de "feito" quase some no tema escuro) e o visto de "feito". */
+.tipos button[aria-pressed='true'] {
+  border: 2px solid var(--texto);
+}
+
+.tipoTexto {
+  display: grid;
+  gap: 2px;
+}
+
+.tipoTexto strong {
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.tipoTexto span {
+  font-size: 0.88rem;
+  line-height: 1.3;
+  color: var(--texto-2);
+}
+
+.tipoVisto {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+}
+
+.tipos button[aria-pressed='true'] .tipoVisto {
+  color: var(--no-feito);
+  background: var(--feito);
+}
+
+.botoesDoTipo {
+  display: flex;
+  margin-top: 16px;
+}
+
+.botoesDoTipo button {
+  flex: 1 1 auto;
+}
+
+@media (min-width: 600px) {
+  .botoesDoTipo {
+    justify-content: flex-end;
+  }
+
+  .botoesDoTipo button {
+    flex: 0 1 auto;
+  }
+}

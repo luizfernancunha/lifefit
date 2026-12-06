@@ -1,0 +1,359 @@
+/* ----- Abertura: bloco de marca com a ficha, o tempo e o pulso da semana ----- */
+.bloco {
+  --pulso: var(--destaque);
+  --linha: rgba(255, 255, 255, 0.28);
+  --texto: var(--no-bloco);
+  --texto-2: var(--no-bloco-2);
+
+  padding: 18px 20px;
+  color: var(--no-bloco);
+  background: var(--bloco);
+  border-radius: var(--raio-bloco);
+}
+
+.bloco :focus-visible {
+  outline-color: var(--destaque);
+}
+
+.rotulo {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--no-bloco-2);
+}
+
+.bloco h1 {
+  margin-top: 2px;
+  font-size: clamp(1.9rem, 6vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+}
+
+.andamento {
+  margin-top: 6px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--no-bloco-2);
+}
+
+/* ----- Um cartão por exercício ----- */
+.exercicios {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+  list-style: none;
+}
+
+.exercicio {
+  padding: 16px 12px;
+}
+
+@media (min-width: 600px) {
+  .exercicio {
+    padding: 18px;
+  }
+}
+
+.topo {
+  display: flex;
+  gap: 8px 12px;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 0 4px;
+}
+
+.titulo {
+  flex: 1;
+  min-width: 0;
+  align-self: center;
+}
+
+.topo h2 {
+  font-size: 1.2rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.receita {
+  margin-top: 4px;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--texto-2);
+}
+
+/* "Feito": a cor de feito com o visto amarelo. */
+.completo,
+.recorde {
+  display: inline-flex;
+  flex-shrink: 0;
+  gap: 4px;
+  align-items: center;
+  padding: 4px 12px 4px 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--no-feito);
+  background: var(--feito);
+  border-radius: var(--raio-pilula);
+}
+
+.recorde {
+  margin: 10px 4px 0;
+}
+
+.observacao {
+  padding: 8px 12px;
+  margin: 10px 4px 0;
+  font-size: 0.92rem;
+  background: var(--superficie-2);
+  border-radius: var(--raio-campo);
+}
+
+/* ----- Tabela das séries ----- */
+.tabela {
+  width: 100%;
+  margin-top: 10px;
+  table-layout: fixed;
+  border-spacing: 0 4px;
+  border-collapse: separate;
+}
+
+.tabela th {
+  padding: 0 2px 2px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--texto-2);
+  text-align: center;
+}
+
+.tabela th:nth-child(1) {
+  width: 44px;
+}
+
+.tabela th:nth-child(2) {
+  text-align: left;
+}
+
+/* Carga e repetições; nos exercícios de tempo, só o tempo (mais largo). */
+.tabela th:nth-child(3) {
+  width: 64px;
+}
+
+.tabela th:nth-child(4) {
+  width: 54px;
+}
+
+.tabela th:last-child {
+  width: 50px;
+}
+
+.tabelaTempo th:nth-child(3) {
+  width: 84px;
+}
+
+.tabela td {
+  padding: 2px;
+  vertical-align: middle;
+}
+
+.tabela td:first-child {
+  padding-left: 0;
+}
+
+.tabela td:last-child {
+  padding-right: 0;
+  text-align: right;
+}
+
+.anterior {
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  color: var(--texto-2);
+  overflow-wrap: anywhere;
+}
+
+.numero {
+  width: 100%;
+  height: 44px;
+  padding: 0 4px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  background: var(--superficie);
+  border: 1.5px solid var(--borda-campo);
+  border-radius: var(--raio-campo);
+}
+
+.numero::placeholder {
+  font-weight: 500;
+  color: var(--texto-2);
+}
+
+.numero:focus-visible {
+  border-color: var(--foco);
+  outline-offset: 1px;
+}
+
+.numero[aria-invalid='true'] {
+  border-color: var(--erro);
+  border-width: 2px;
+}
+
+/* Série marcada: a linha ganha fundo e os números ficam só para ler (tocar no visto de novo desmarca). */
+.feita td {
+  background: var(--superficie-2);
+}
+
+.feita td:first-child {
+  border-radius: 22px 0 0 22px;
+}
+
+.feita td:last-child {
+  border-radius: 0 22px 22px 0;
+}
+
+.feita .numero {
+  background: transparent;
+  border-color: transparent;
+}
+
+.visto {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--texto-2);
+  background: var(--superficie-2);
+  border: 2px solid var(--linha);
+  border-radius: 50%;
+}
+
+.visto[aria-pressed='true'] {
+  color: var(--no-feito);
+  background: var(--feito);
+  border-color: var(--feito);
+}
+
+/* A série da vez é a única coisa amarela da lista: é para onde o olho vai. */
+.vez {
+  color: var(--no-destaque);
+  background: var(--destaque);
+  border-color: var(--contorno-destaque);
+}
+
+.visto:disabled {
+  cursor: progress;
+}
+
+.maisSerie {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 8px;
+  font-weight: 700;
+  background: var(--superficie-2);
+  border: 0;
+  border-radius: var(--raio-pilula);
+}
+
+.maisSerie:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+/* ----- Fim do treino ----- */
+.fim {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-top: 18px;
+}
+
+.fim p {
+  flex-basis: 100%;
+  color: var(--texto-2);
+}
+
+/* ----- Descanso: preso embaixo, acima da navegação do celular ----- */
+.descanso {
+  --foco: var(--destaque);
+
+  position: sticky;
+  bottom: var(--altura-da-barra);
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  margin-top: 16px;
+  color: var(--no-bloco);
+  background: var(--bloco);
+  border-radius: var(--raio-cartao);
+}
+
+.descansoTempo {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  font-weight: 600;
+  color: var(--no-bloco-2);
+}
+
+.descansoTempo strong {
+  font-size: 1.6rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: var(--no-bloco);
+}
+
+.descansoBotoes {
+  display: flex;
+  gap: 6px;
+}
+
+.descansoBotoes button {
+  min-width: 44px;
+  height: 44px;
+  padding: 0 12px;
+  font-weight: 700;
+  color: var(--no-bloco);
+  white-space: nowrap;
+  background: var(--bloco-2);
+  border: 0;
+  border-radius: var(--raio-pilula);
+}
+
+.trilho {
+  flex-basis: 100%;
+  height: 6px;
+  overflow: hidden;
+  background: var(--bloco-2);
+  border-radius: 3px;
+}
+
+.trilho i {
+  display: block;
+  height: 100%;
+  background: var(--no-bloco);
+  border-radius: 3px;
+  transition: width 0.25s linear;
+}
+
+@media (min-width: 900px) {
+  .descanso {
+    bottom: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trilho i {
+    transition: none;
+  }
+}

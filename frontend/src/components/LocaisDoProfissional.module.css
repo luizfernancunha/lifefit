@@ -1,0 +1,40 @@
+.locais {
+  max-width: 560px;
+}
+
+.local {
+  display: grid;
+  gap: 4px;
+  justify-items: start;
+}
+
+.local h3 {
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.local p {
+  color: var(--texto-2);
+}
+
+.local a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.tipo {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.observacao {
+  white-space: pre-line;
+}
+
+.aviso {
+  margin-top: 12px;
+  font-size: 0.9rem;
+  color: var(--texto-2);
+}

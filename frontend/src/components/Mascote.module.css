@@ -1,0 +1,516 @@
+/* ----- Painel do mascote: na coluna da direita, só em telas grandes (ver Casca.module.css), direto sobre o fundo
+   da página. Até 30/11/2026 ficava num bloco roxo; o dono pediu para tirar. ----- */
+.cena {
+  display: grid;
+  gap: 12px;
+  place-items: center;
+}
+
+/* Boia do balão: com o mouse em cima do mascote, flutua junto com ele, meio segundo atrás. */
+.boia {
+  position: relative;
+  z-index: 2;
+}
+
+.boiando {
+  animation: flutuaFala 3.5s ease-in-out 0.5s infinite;
+}
+
+/* Balão: entra com um "pop" a cada troca. */
+.fala {
+  position: relative;
+  z-index: 2;
+  max-width: 260px;
+  padding: 12px 18px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--bloco);
+  text-align: center;
+  text-wrap: balance;
+  background: var(--no-bloco);
+  border-radius: var(--raio-cartao);
+  /* Folga para o mascote subir sem encostar no balão (no pulo do clique ele passa por trás). */
+  margin-bottom: 10px;
+  transform-origin: 50% 100%;
+  animation: aparece 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* Bico do balão, apontando para o mascote. */
+.fala::after {
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  content: '';
+  background: inherit;
+  border-radius: 3px;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+/* No painel, o balão fica sobre o fundo da página: cor de cartão com contorno fino, que continua no bico
+   (os dois lados de baixo do quadrado girado). Na página inicial ele segue branco sobre o bloco roxo. */
+.falaNoFundo {
+  color: var(--texto);
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+}
+
+.falaNoFundo::after {
+  border-right: 1px solid var(--linha);
+  border-bottom: 1px solid var(--linha);
+}
+
+/* Palco: brilho, sombra no chão e o mascote. Inclina em 3D seguindo o mouse (variáveis postas pelo componente). */
+.palco {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  transform: perspective(800px) rotateX(var(--gira-x, 0deg)) rotateY(var(--gira-y, 0deg));
+  transition: transform 0.25s ease-out;
+}
+
+/* Brilho atrás do mascote, ao passar o mouse ou ao chegar no painel pelo teclado. Exceção à regra do degradê, pedida pelo dono. */
+.brilho {
+  position: absolute;
+  inset: -6% 0;
+  pointer-events: none;
+  background: radial-gradient(closest-side, var(--mascote-brilho), var(--mascote-brilho-borda) 55%, transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.cena:hover .brilho,
+.cena:has(:focus-visible) .brilho {
+  opacity: 1;
+}
+
+/* O mascote que entra desliza do lado da aba escolhida. Fica centrado pelo corpo, não pela imagem. */
+.troca {
+  position: relative;
+  max-width: 90%;
+  translate: var(--desvio, 0%) 0;
+  animation: entra 0.4s ease-out both;
+}
+
+.botaoMascote {
+  position: relative;
+  z-index: 1;
+  display: block;
+  padding: 0;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: var(--raio-cartao);
+}
+
+.pulo {
+  display: block;
+  transform-origin: 50% 100%;
+}
+
+.pulando {
+  animation: puloDeAlegria 0.7s ease-out;
+}
+
+/* Sombra no chão, embaixo dos tênis: encolhe e clareia quando o mascote sobe. Exceção à regra da sombra, pedida pelo dono. */
+.chao {
+  position: absolute;
+  bottom: -8px;
+  left: calc(var(--pes-centro) - var(--pes-largura) / 2);
+  width: var(--pes-largura);
+  height: 16px;
+  pointer-events: none;
+}
+
+.chaoPulando {
+  animation: sombraDoPulo 0.7s ease-out;
+}
+
+.sombra {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--mascote-sombra);
+  filter: blur(8px);
+  border-radius: 50%;
+}
+
+/* Nome e apelido embaixo do mascote. */
+.legenda {
+  display: grid;
+  gap: 2px;
+  text-align: center;
+  animation: surge 0.4s ease-out both;
+}
+
+.nome {
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.apelido {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--texto-2);
+}
+
+/* Abas: um ponto por mascote; o escolhido vira pílula. Área de toque de 44 px. */
+.abas {
+  display: flex;
+  justify-content: center;
+}
+
+.aba {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: var(--raio-pilula);
+}
+
+/* Os pontos apagados usam a cor da borda dos campos, que tem contraste de 3:1 com o fundo nos dois temas. */
+.aba span {
+  width: 10px;
+  height: 10px;
+  background: var(--borda-campo);
+  border-radius: var(--raio-pilula);
+  transition:
+    width 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.aba:hover span {
+  background: var(--texto-2);
+}
+
+.aba[aria-pressed='true'] span {
+  width: 26px;
+  background: var(--texto);
+}
+
+/* As imagens têm formatos diferentes (a Nana é alta, a Batida é larga): cabem no espaço sem deformar.
+   Com a água de hoje embaixo, a Casca diminui a altura em telas baixas (--altura-do-mascote). */
+.mascote {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: var(--altura-do-mascote, min(320px, 42vh));
+  user-select: none;
+}
+
+/* ----- Mascote com o balão ao lado (página inicial) ----- */
+.queFala {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.queFala .mascote {
+  flex: none;
+  height: clamp(104px, 28vw, 128px);
+  max-height: none;
+}
+
+.falaAoLado {
+  max-width: 220px;
+  margin-bottom: 0;
+  font-size: 0.95rem;
+  transform-origin: 100% 50%;
+  animation: aparece 0.5s ease-out both;
+}
+
+.falaAoLado::after {
+  top: 50%;
+  right: -6px;
+  bottom: auto;
+  left: auto;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+/* ----- Movimentos de cada mascote, com a sombra no mesmo compasso. O componente só põe estas classes
+   com o mouse em cima do mascote (pedido do dono em 15/11/2026); parado, ele fica na posição de repouso. ----- */
+.flutua {
+  transform-origin: 50% 100%;
+  animation: flutua 3.5s ease-in-out infinite;
+}
+
+.sombraFlutua {
+  animation: sombraFlutua 3.5s ease-in-out infinite;
+}
+
+.aquece {
+  transform-origin: 50% 100%;
+  animation: aquece 1.4s ease-in-out infinite;
+}
+
+.sombraAquece {
+  animation: sombraAquece 1.4s ease-in-out infinite;
+}
+
+/* O coração bate pelo meio do peito, onde está o pulso. */
+.pulsa {
+  transform-origin: 50% 45%;
+  animation: pulsa 1.2s ease-in-out infinite;
+}
+
+.sombraPulsa {
+  animation: sombraPulsa 1.2s ease-in-out infinite;
+}
+
+/* Página inicial: o Zaí pula em cima do cartão do treino (com o mouse em cima dele). */
+.pulinho {
+  transform-origin: 50% 100%;
+  animation: pulinho 2.4s ease-in-out infinite;
+}
+
+@keyframes aparece {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+
+@keyframes flutuaFala {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes entra {
+  from {
+    opacity: 0;
+    transform: translateX(var(--de, 0px)) scale(0.94);
+  }
+}
+
+@keyframes surge {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+/* Zaí: flutua e balança de leve. */
+@keyframes flutua {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+
+  50% {
+    transform: translateY(-10px) rotate(2deg);
+  }
+}
+
+@keyframes sombraFlutua {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.55;
+    transform: scale(0.78);
+  }
+}
+
+/* Nana: aquecimento, agacha e dá um pulinho elástico. */
+@keyframes aquece {
+  0%,
+  100% {
+    transform: translateY(0) scaleY(1);
+  }
+
+  15% {
+    transform: translateY(0) scaleY(0.97);
+  }
+
+  35% {
+    transform: translateY(-8px) scaleY(1.03);
+  }
+
+  55% {
+    transform: translateY(0) scaleY(0.97);
+  }
+
+  70% {
+    transform: translateY(0) scaleY(1.01);
+  }
+}
+
+@keyframes sombraAquece {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  15% {
+    transform: scale(1.04);
+  }
+
+  35% {
+    opacity: 0.6;
+    transform: scale(0.82);
+  }
+
+  55% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+
+  70% {
+    transform: scale(1);
+  }
+}
+
+/* Batida: duas batidas e uma pausa, como um coração. */
+@keyframes pulsa {
+  0% {
+    transform: scale(1);
+  }
+
+  14% {
+    transform: scale(1.06);
+  }
+
+  28% {
+    transform: scale(1.02);
+  }
+
+  42% {
+    transform: scale(1.08);
+  }
+
+  70%,
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes sombraPulsa {
+  0% {
+    transform: scale(1);
+  }
+
+  14% {
+    transform: scale(1.05);
+  }
+
+  28% {
+    transform: scale(1.02);
+  }
+
+  42% {
+    transform: scale(1.07);
+  }
+
+  70%,
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Clique: pulo de alegria, com agachada antes e na volta. */
+@keyframes puloDeAlegria {
+  0%,
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+
+  15% {
+    transform: translateY(0) scale(1.06, 0.9);
+  }
+
+  45% {
+    transform: translateY(-14%) scale(0.95, 1.06);
+  }
+
+  70% {
+    transform: translateY(0) scale(1.05, 0.94);
+  }
+
+  85% {
+    transform: translateY(-3%) scale(1, 1);
+  }
+}
+
+@keyframes sombraDoPulo {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  15% {
+    transform: scale(1.08);
+  }
+
+  45% {
+    opacity: 0.4;
+    transform: scale(0.55);
+  }
+
+  70% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+
+  85% {
+    transform: scale(0.92);
+  }
+}
+
+@keyframes pulinho {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0) scaleY(1);
+  }
+
+  12% {
+    transform: translateY(0) scaleY(0.95);
+  }
+
+  30% {
+    transform: translateY(-8%) scaleY(1.03);
+  }
+
+  48% {
+    transform: translateY(0) scaleY(0.97);
+  }
+}
+
+/* Quem pede menos movimento no sistema vê tudo parado: sem flutuar, pular, inclinar nem deslizar. */
+@media (prefers-reduced-motion: reduce) {
+  .fala,
+  .boia,
+  .mascote,
+  .sombra,
+  .troca,
+  .pulo,
+  .chao,
+  .legenda {
+    animation: none !important;
+  }
+
+  .palco {
+    transform: none !important;
+    transition: none;
+  }
+}

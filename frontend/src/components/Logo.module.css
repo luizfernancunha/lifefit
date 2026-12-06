@@ -1,0 +1,14 @@
+.logo {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.logo svg {
+  flex-shrink: 0;
+  color: var(--pulso);
+}

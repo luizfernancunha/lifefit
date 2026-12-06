@@ -1,0 +1,20 @@
+/* Cores dos desenhos dos aparelhos: só pelos tokens --ap-* de styles/tokens.css. */
+/* A largura vem de quem usa (base.aparelho, base.aparelhoGrande); sem ela, ocupa a largura disponível. */
+.figura {
+  display: block;
+  height: auto;
+}
+
+.estrutura { fill: var(--ap-estrutura); }
+.estrutura2 { fill: var(--ap-estrutura-2); }
+.estofado { fill: var(--ap-estofado); }
+.metal { fill: var(--ap-metal); }
+.peso { fill: var(--ap-peso); }
+.peso2 { fill: var(--ap-peso-2); }
+.chao { fill: var(--ap-chao); }
+
+.traco { stroke: var(--ap-contorno); }
+.tMetal { stroke: var(--ap-metal); }
+.tEstrutura { stroke: var(--ap-estrutura); }
+.tEstrutura2 { stroke: var(--ap-estrutura-2); }
+.tPeso { stroke: var(--ap-peso); }

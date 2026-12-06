@@ -1,0 +1,35 @@
+.form {
+  display: grid;
+  gap: 14px;
+  padding-top: 8px;
+}
+
+.detalhe {
+  color: var(--texto-2);
+}
+
+.detalhe strong {
+  color: var(--texto);
+}
+
+/* Como na confirmação: lado a lado quando cabem; senão, um por linha, com a ação embaixo, perto do polegar. */
+.botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.botoes button {
+  flex: 1 1 auto;
+}
+
+@media (min-width: 600px) {
+  .botoes {
+    justify-content: flex-end;
+  }
+
+  .botoes button {
+    flex: 0 1 auto;
+  }
+}

@@ -1,0 +1,155 @@
+/* Páginas públicas de texto longo: Termos de uso e Política de privacidade. */
+.pagina {
+  min-height: 100vh;
+  max-width: 1160px;
+  padding: 12px 12px 48px;
+  margin: 0 auto;
+}
+
+/* Faixa de marca no topo, como a do perfil público. */
+.topo {
+  --pulso: var(--destaque);
+
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 24px;
+  color: var(--no-bloco);
+  background: var(--bloco);
+  border-radius: var(--raio-bloco);
+}
+
+.topo :focus-visible {
+  outline-color: var(--destaque);
+}
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+.topoLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 4px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.conteudo {
+  max-width: 760px;
+  padding: 28px 12px 0;
+}
+
+.titulo {
+  font-size: clamp(34px, 6vw, 52px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.015em;
+}
+
+.versao {
+  margin-top: 12px;
+  font-size: 15px;
+  color: var(--texto-2);
+}
+
+.chamada {
+  max-width: 60ch;
+  margin-top: 16px;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.resumo {
+  padding: 20px 22px;
+  margin-top: 24px;
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio-cartao);
+}
+
+.resumo h2 {
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.resumo ul {
+  display: grid;
+  gap: 8px;
+  padding-left: 1.2em;
+  margin-top: 10px;
+}
+
+.resumo li {
+  line-height: 1.5;
+}
+
+.texto h2 {
+  margin-top: 36px;
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.texto p,
+.texto li {
+  max-width: 68ch;
+  line-height: 1.6;
+}
+
+.texto p {
+  margin-top: 10px;
+}
+
+.texto ul {
+  display: grid;
+  gap: 8px;
+  padding-left: 1.2em;
+  margin-top: 10px;
+}
+
+.texto strong {
+  font-weight: 700;
+}
+
+.texto a,
+.resumo a {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.outra {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  padding-top: 20px;
+  margin-top: 40px;
+  border-top: 1px solid var(--linha);
+}
+
+.outra a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+}
+
+@media (min-width: 860px) {
+  .pagina {
+    padding: 20px 24px 64px;
+  }
+
+  .topo {
+    padding: 12px 40px;
+  }
+
+  .conteudo {
+    padding: 48px 40px 0;
+  }
+}

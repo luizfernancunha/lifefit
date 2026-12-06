@@ -1,0 +1,11 @@
+# Nada local nem secreto entra na imagem.
+**/node_modules
+target
+frontend/dist
+uploads
+backup
+artigo
+segredos.properties
+**/.env*
+.claude
+.git
